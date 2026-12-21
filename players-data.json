@@ -5,11 +5,11 @@
       "gamertag": "TheDragonDuler",
       "profileImageUrl": "./manus-storage/player-profiles/1789726992972-1000638107_9c3309ef.png",
       "statusTone": "online",
-      "statusLabel": "I am going to play Walmart??",
+      "statusLabel": "This server, to hold me????",
       "nameplateVariant": "lapis-lumen",
       "avatarDecoration": "comet-ribbons",
       "profileEffect": "effect-astral-mist",
-      "bio": "",
+      "bio": "No.",
       "skinImageUrl": "./manus-storage/player-skins/1789726993200-1000318985_1430017b.png",
       "skinModel": "normal",
       "clockOffsetHours": -4,
@@ -33,7 +33,19 @@
           "sortOrder": 1020
         }
       ],
-      "capes": [],
+      "capes": [
+        {
+          "id": 6,
+          "slug": "pan",
+          "name": "Pan Cape",
+          "imageUrl": "./manus-storage/player-capes/1789756896311-1000684070_f510f8b5.webp",
+          "sortOrder": 6,
+          "createdAt": "2026-09-15T13:10:09.000Z",
+          "updatedAt": "2026-09-18T18:41:36.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/pan.png"
+        }
+      ],
       "links": [
         {
           "id": 30001,
@@ -66,7 +78,10 @@
       "profileGradientDirection": "135deg",
       "profileColor2": "#172b48",
       "sectionColor": "#0d202e",
-      "borderColor": "#3d6078"
+      "borderColor": "#3d6078",
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1
     },
     {
       "id": 60001,
@@ -91,12 +106,33 @@
           "sortOrder": 8,
           "createdAt": "2026-09-15T13:10:09.000Z",
           "updatedAt": "2026-09-18T18:41:59.000Z",
-          "updatedBy": "password-gated-owner"
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/common.png"
         }
       ],
       "links": [],
       "suspended": false,
-      "isPublicProfile": true
+      "isPublicProfile": true,
+      "defaultCapeSlug": "",
+      "contributorStyle": false,
+      "bannerUrl": "",
+      "nameFont": "Inter",
+      "nameColor": "#ffffff",
+      "nameGradient": false,
+      "nameColor2": "#9bdcff",
+      "nameplateColor": "#17364a",
+      "nameplateGradient": false,
+      "nameplateGradientDirection": "120deg",
+      "nameplateColor2": "#39285e",
+      "profileColor": "#102333",
+      "profileGradient": false,
+      "profileGradientDirection": "135deg",
+      "profileColor2": "#172b48",
+      "sectionColor": "#0d202e",
+      "borderColor": "#3d6078",
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1
     },
     {
       "id": 90001,
@@ -798,7 +834,26 @@
           "textureUrl": "manus-storage/capes-textures/snow-golem-cape.png"
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "id": 1797873608203,
+          "label": "Youtube",
+          "url": "https://www.youtube.com/@shootingthebrez6163",
+          "sortOrder": 1000
+        },
+        {
+          "id": 1797873638240,
+          "label": "Twitch",
+          "url": "https://www.twitch.tv/shootingthebrez",
+          "sortOrder": 1000
+        },
+        {
+          "id": 1797873656098,
+          "label": "Discord",
+          "url": "https://discord.gg/g5p2BxKSpu",
+          "sortOrder": 1000
+        }
+      ],
       "suspended": false,
       "isPublicProfile": true,
       "defaultCapeSlug": "builder",
@@ -915,7 +970,10 @@
       "borderColor": "#3d6078",
       "nameGradient": false,
       "nameplateGradient": false,
-      "profileGradient": false
+      "profileGradient": false,
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1
     },
     {
       "id": 270001,
@@ -1098,7 +1156,20 @@
           "textureUrl": "manus-storage/capes-textures/anniversary-15.png"
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "id": 1797875860151,
+          "label": "Youtube",
+          "url": "https://www.youtube.com/channel/UCjO3EDDYjJk1UP3P0p1Z9xg",
+          "sortOrder": 1000
+        },
+        {
+          "id": 1797875936030,
+          "label": "Twitch",
+          "url": "https://www.twitch.tv/formax44088",
+          "sortOrder": 1000
+        }
+      ],
       "suspended": false,
       "isPublicProfile": true,
       "defaultCapeSlug": "home",
@@ -1117,7 +1188,10 @@
       "profileGradientDirection": "135deg",
       "profileColor2": "#172b48",
       "sectionColor": "#0d202e",
-      "borderColor": "#3d6078"
+      "borderColor": "#3d6078",
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1
     },
     {
       "id": 330001,
@@ -2059,7 +2133,14 @@
           "textureUrl": "manus-storage/capes-textures/cape-1000638131.png"
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "id": 1797875367188,
+          "label": "Youtube",
+          "url": "https://www.youtube.com/@martyyt2099/videos",
+          "sortOrder": 1000
+        }
+      ],
       "suspended": false,
       "isPublicProfile": true,
       "defaultCapeSlug": "cherry",
@@ -2078,7 +2159,10 @@
       "profileGradientDirection": "135deg",
       "profileColor2": "#172b48",
       "sectionColor": "#0d202e",
-      "borderColor": "#3d6078"
+      "borderColor": "#3d6078",
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1
     },
     {
       "id": 450007,
@@ -2107,10 +2191,36 @@
           "textureUrl": "manus-storage/capes-textures/cape-1000638128.png"
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "id": 1797876049807,
+          "label": "Youtube",
+          "url": "https://www.youtube.com/@chr0m3c1de",
+          "sortOrder": 1000
+        }
+      ],
       "suspended": false,
       "isPublicProfile": true,
-      "defaultCapeSlug": "cape-1000638128"
+      "defaultCapeSlug": "cape-1000638128",
+      "contributorStyle": false,
+      "bannerUrl": "",
+      "nameFont": "Inter",
+      "nameColor": "#ffffff",
+      "nameGradient": false,
+      "nameColor2": "#9bdcff",
+      "nameplateColor": "#17364a",
+      "nameplateGradient": false,
+      "nameplateGradientDirection": "120deg",
+      "nameplateColor2": "#39285e",
+      "profileColor": "#102333",
+      "profileGradient": false,
+      "profileGradientDirection": "135deg",
+      "profileColor2": "#172b48",
+      "sectionColor": "#0d202e",
+      "borderColor": "#3d6078",
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1
     },
     {
       "id": 450008,
@@ -2306,7 +2416,14 @@
           "textureUrl": "manus-storage/capes-textures/aurora-cape.png"
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "id": 1797874599528,
+          "label": "Youtube",
+          "url": "https://www.youtube.com/@j0s714",
+          "sortOrder": 1000
+        }
+      ],
       "suspended": false,
       "isPublicProfile": true,
       "defaultCapeSlug": "pan",
@@ -2325,7 +2442,10 @@
       "profileGradientDirection": "135deg",
       "profileColor2": "#172b48",
       "sectionColor": "#0d202e",
-      "borderColor": "#3d6078"
+      "borderColor": "#3d6078",
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1
     },
     {
       "id": 450009,
@@ -2361,7 +2481,14 @@
         }
       ],
       "capes": [],
-      "links": [],
+      "links": [
+        {
+          "id": 1797874998221,
+          "label": "Youtube",
+          "url": "https://www.youtube.com/@popularsoloplayz",
+          "sortOrder": 1000
+        }
+      ],
       "suspended": false,
       "isPublicProfile": true,
       "defaultCapeSlug": "",
@@ -2380,7 +2507,10 @@
       "profileGradientDirection": "135deg",
       "profileColor2": "#172b48",
       "sectionColor": "#0d202e",
-      "borderColor": "#3d6078"
+      "borderColor": "#3d6078",
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1
     },
     {
       "id": 450010,
@@ -2471,7 +2601,14 @@
         }
       ],
       "capes": [],
-      "links": [],
+      "links": [
+        {
+          "id": 1797875533324,
+          "label": "Youtube",
+          "url": "https://www.youtube.com/@mrpotato3889",
+          "sortOrder": 1000
+        }
+      ],
       "suspended": false,
       "isPublicProfile": true,
       "defaultCapeSlug": "",
@@ -2490,7 +2627,10 @@
       "profileGradientDirection": "135deg",
       "profileColor2": "#172b48",
       "sectionColor": "#0d202e",
-      "borderColor": "#3d6078"
+      "borderColor": "#3d6078",
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1
     },
     {
       "id": 450012,
@@ -3363,7 +3503,26 @@
           "sortOrder": 1020
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "id": 1797874667986,
+          "label": "Youtube",
+          "url": "https://www.youtube.com/@shootingthebrez6163",
+          "sortOrder": 1000
+        },
+        {
+          "id": 1797874687736,
+          "label": "Twitch",
+          "url": "https://www.twitch.tv/shootingthebrez",
+          "sortOrder": 1000
+        },
+        {
+          "id": 1797874730467,
+          "label": "Discord",
+          "url": "https://discord.gg/g5p2BxKSpu",
+          "sortOrder": 1000
+        }
+      ],
       "nameplateGradientDirection": "180deg",
       "profileGradientDirection": "180deg",
       "bannerFocusX": 51.2,
@@ -3473,7 +3632,14 @@
           "sortOrder": 1020
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "id": 1797874769620,
+          "label": "Youtube",
+          "url": "https://www.youtube.com/@j0s714",
+          "sortOrder": 1000
+        }
+      ],
       "bannerFocusX": 50,
       "bannerFocusY": 50,
       "bannerZoom": 1
@@ -3525,9 +3691,19 @@
           "sortOrder": 1020
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "id": 1797875716848,
+          "label": "Youtube",
+          "url": "https://www.youtube.com/@travisxv4651",
+          "sortOrder": 1000
+        }
+      ],
       "nameplateGradientDirection": "120deg",
-      "profileGradientDirection": "135deg"
+      "profileGradientDirection": "135deg",
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1
     },
     {
       "id": 4,
@@ -3614,7 +3790,17 @@
           "sortOrder": 1010
         }
       ],
-      "links": []
+      "links": [
+        {
+          "id": 1797874978134,
+          "label": "Youtube",
+          "url": "https://www.youtube.com/@popularsoloplayz",
+          "sortOrder": 1000
+        }
+      ],
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1
     },
     {
       "id": 6,
@@ -3707,7 +3893,29 @@
           "sortOrder": 1020
         }
       ],
-      "links": []
+      "links": [
+        {
+          "id": 1797874848467,
+          "label": "Youtube",
+          "url": "https://www.youtube.com/@blurmistredist",
+          "sortOrder": 1000
+        },
+        {
+          "id": 1797874880896,
+          "label": "NameMC • Java Account",
+          "url": "https://namemc.com/profile/Blurmistredist.1",
+          "sortOrder": 1000
+        },
+        {
+          "id": 1797874917590,
+          "label": "Discord",
+          "url": "https://discord.com/users/1111957192715812895",
+          "sortOrder": 1000
+        }
+      ],
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1.07
     }
   ],
   "badges": [
