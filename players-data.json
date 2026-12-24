@@ -418,6 +418,38 @@
           "updatedAt": "2026-11-20T00:10:31.000Z",
           "updatedBy": "password-gated-owner",
           "textureUrl": "manus-storage/capes-textures/snow-golem-cape.png"
+        },
+        {
+          "id": 1797935305278,
+          "slug": "pounce-cape",
+          "name": "Pounce Cape",
+          "imageUrl": "./manus-storage/player-capes/Pounce.png",
+          "textureUrl": "manus-storage/capes-textures/pounce_cape.png",
+          "sortOrder": 1010
+        },
+        {
+          "id": 1797935309353,
+          "slug": "winter-cape",
+          "name": "Winter Wings Cape",
+          "imageUrl": "./manus-storage/player-capes/Winter.png",
+          "textureUrl": "manus-storage/capes-textures/winter_wings_cape.png",
+          "sortOrder": 1020
+        },
+        {
+          "id": 1797935314855,
+          "slug": "cold-shoulder-cape",
+          "name": "Cold Shoulder Cape",
+          "imageUrl": "./manus-storage/player-capes/Cold_Shoulder.png",
+          "textureUrl": "manus-storage/capes-textures/cold_shoulder_cape.png",
+          "sortOrder": 1030
+        },
+        {
+          "id": 1798073616593,
+          "slug": "avalanche-cape",
+          "name": "Avalanche Cape",
+          "imageUrl": "./manus-storage/player-capes/avalanche.png",
+          "textureUrl": "manus-storage/capes-textures/avalanche_cape.png",
+          "sortOrder": 1040
         }
       ],
       "links": [
@@ -2997,7 +3029,140 @@
           "sortOrder": 1020
         }
       ],
-      "capes": [],
+      "capes": [
+        {
+          "id": 4,
+          "slug": "zombie-horse",
+          "name": "Zombie Horse Cape",
+          "imageUrl": "./manus-storage/player-capes/1789756885402-1000684072_8c473ca3.webp",
+          "sortOrder": 4,
+          "createdAt": "2026-09-15T13:10:09.000Z",
+          "updatedAt": "2026-09-18T18:41:25.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/zombie-horse.png"
+        },
+        {
+          "id": 5,
+          "slug": "copper",
+          "name": "Copper Cape",
+          "imageUrl": "./manus-storage/player-capes/1789756901070-1000684071_2023ddec.webp",
+          "sortOrder": 5,
+          "createdAt": "2026-09-15T13:10:09.000Z",
+          "updatedAt": "2026-09-18T18:41:41.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/copper.png"
+        },
+        {
+          "id": 6,
+          "slug": "pan",
+          "name": "Pan Cape",
+          "imageUrl": "./manus-storage/player-capes/1789756896311-1000684070_f510f8b5.webp",
+          "sortOrder": 6,
+          "createdAt": "2026-09-15T13:10:09.000Z",
+          "updatedAt": "2026-09-18T18:41:36.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/pan.png"
+        },
+        {
+          "id": 8,
+          "slug": "common",
+          "name": "Common Cape",
+          "imageUrl": "./manus-storage/player-capes/1789756918894-1000684068_2b693ee3.webp",
+          "sortOrder": 8,
+          "createdAt": "2026-09-15T13:10:09.000Z",
+          "updatedAt": "2026-09-18T18:41:59.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/common.png"
+        },
+        {
+          "id": 9,
+          "slug": "yearn",
+          "name": "Yearn Cape",
+          "imageUrl": "./manus-storage/player-capes/1789756909710-1000684067_1d640718.webp",
+          "sortOrder": 9,
+          "createdAt": "2026-09-15T13:10:09.000Z",
+          "updatedAt": "2026-09-18T18:41:49.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/yearn.png"
+        },
+        {
+          "id": 10,
+          "slug": "home",
+          "name": "Home Cape",
+          "imageUrl": "./manus-storage/player-capes/1789756923514-1000684066_a6cfed42.webp",
+          "sortOrder": 10,
+          "createdAt": "2026-09-15T13:10:09.000Z",
+          "updatedAt": "2026-09-18T18:42:03.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/home.png"
+        },
+        {
+          "id": 11,
+          "slug": "menace",
+          "name": "Menace Cape",
+          "imageUrl": "./manus-storage/player-capes/1789756930359-1000684065_329abe8d.webp",
+          "sortOrder": 11,
+          "createdAt": "2026-09-15T13:10:09.000Z",
+          "updatedAt": "2026-09-18T18:42:10.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/menace.png"
+        },
+        {
+          "id": 12,
+          "slug": "mojang-office",
+          "name": "Mojang Office Cape",
+          "imageUrl": "./manus-storage/player-capes/1789756937765-1000684064_cd63fd58.webp",
+          "sortOrder": 12,
+          "createdAt": "2026-09-15T13:10:09.000Z",
+          "updatedAt": "2026-09-18T18:42:17.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/mojang-office.png"
+        },
+        {
+          "id": 15,
+          "slug": "tiktok",
+          "name": "TikTok Cape",
+          "imageUrl": "./manus-storage/player-capes/1789756950787-1000684061_7d56277f.webp",
+          "sortOrder": 15,
+          "createdAt": "2026-09-15T13:10:09.000Z",
+          "updatedAt": "2026-09-18T18:42:30.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/tiktok.png"
+        },
+        {
+          "id": 16,
+          "slug": "twitch",
+          "name": "Twitch Cape",
+          "imageUrl": "./manus-storage/player-capes/1789756965841-1000684060_6d2575b3.webp",
+          "sortOrder": 16,
+          "createdAt": "2026-09-15T13:10:09.000Z",
+          "updatedAt": "2026-09-18T18:42:46.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/twitch.png"
+        },
+        {
+          "id": 17,
+          "slug": "anniversary-15",
+          "name": "15th Anniversary Cape",
+          "imageUrl": "./manus-storage/player-capes/1789756990751-1000684059_70c1b9c1.webp",
+          "sortOrder": 17,
+          "createdAt": "2026-09-15T13:10:09.000Z",
+          "updatedAt": "2026-09-18T18:43:10.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/anniversary-15.png"
+        },
+        {
+          "id": 120001,
+          "slug": "snow-golem-cape",
+          "name": "Snow Golem Cape",
+          "imageUrl": "./manus-storage/player-capes/1795133431154-1000747275_82d51548.png",
+          "sortOrder": 1000,
+          "createdAt": "2026-11-20T00:10:31.000Z",
+          "updatedAt": "2026-11-20T00:10:31.000Z",
+          "updatedBy": "password-gated-owner",
+          "textureUrl": "manus-storage/capes-textures/snow-golem-cape.png"
+        }
+      ],
       "links": [],
       "suspended": false,
       "isPublicProfile": true,
@@ -3017,7 +3182,10 @@
       "profileGradientDirection": "135deg",
       "profileColor2": "#172b48",
       "sectionColor": "#0d202e",
-      "borderColor": "#3d6078"
+      "borderColor": "#3d6078",
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1
     },
     {
       "id": 450017,
@@ -4411,6 +4579,38 @@
       "updatedAt": "2026-11-20T00:10:31.000Z",
       "updatedBy": "password-gated-owner",
       "textureUrl": "manus-storage/capes-textures/snow-golem-cape.png"
+    },
+    {
+      "id": 1797935305278,
+      "slug": "pounce-cape",
+      "name": "Pounce Cape",
+      "imageUrl": "./manus-storage/player-capes/Pounce.png",
+      "textureUrl": "manus-storage/capes-textures/pounce_cape.png",
+      "sortOrder": 1010
+    },
+    {
+      "id": 1797935309353,
+      "slug": "winter-cape",
+      "name": "Winter Wings Cape",
+      "imageUrl": "./manus-storage/player-capes/Winter.png",
+      "textureUrl": "manus-storage/capes-textures/winter_wings_cape.png",
+      "sortOrder": 1020
+    },
+    {
+      "id": 1797935314855,
+      "slug": "cold-shoulder-cape",
+      "name": "Cold Shoulder Cape",
+      "imageUrl": "./manus-storage/player-capes/Cold_Shoulder.png",
+      "textureUrl": "manus-storage/capes-textures/cold_shoulder_cape.png",
+      "sortOrder": 1030
+    },
+    {
+      "id": 1798073616593,
+      "slug": "avalanche-cape",
+      "name": "Avalanche Cape",
+      "imageUrl": "./manus-storage/player-capes/avalanche.png",
+      "textureUrl": "manus-storage/capes-textures/avalanche_cape.png",
+      "sortOrder": 1040
     }
   ],
   "siteSettings": {
