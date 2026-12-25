@@ -444,6 +444,23 @@ fetch('./players-data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('H
 .dg-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.dg-vs>div{background:#0b1c27;border:2px solid #38596a;padding:6px;overflow-wrap:anywhere}.dg-vs .dg-power{display:block}
 .dg-vs .dg-head{display:none}.dg-vs .dg-power{font-size:28px}
 </style>
+<style>
+.dg-body{position:relative}
+.dg-people{grid-template-columns:132px minmax(0,1fr) 390px}
+#dg .dg-wheel .dg-who{min-height:92px;flex:none;gap:3px;padding:5px 3px;font-size:11px;border:3px solid;border-color:#8b8378 #3c362f #2a251f #6d665c;background:#1d1a17;box-shadow:inset 0 0 0 2px #0009}
+#dg .dg-wheel .dg-who.on{border-color:#ffe08a #b7771c #8a5510 #e5ae45;background:#3a2a16}
+.dg-face{object-fit:cover;flex:none;border:2px solid #0d0908;background:#000}
+.dg-say{position:absolute;left:50%;top:40px;transform:translate(-50%,-100%);margin:0;width:max-content;max-width:80%;pointer-events:none}.dg-say::after{left:calc(50% - 8px)}
+.dg-bar{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+#dg .dg-bar button{position:static;transform:none;padding:10px 16px;border:3px solid;border-color:#e5ae45 #8a5510 #6b420c #c99335;background:#35251a}
+.dg-emotes{position:absolute;top:8px;bottom:8px;right:8px;width:390px;z-index:4;display:flex;flex-direction:column;gap:8px;padding:10px;background:#1c1713;border:4px solid;border-color:#8b8378 #3c362f #2a251f #6d665c;box-shadow:0 0 0 2px #000}
+.dg-etabs{display:flex;gap:3px}
+#dg .dg-etabs button,#dg .dg-sub button{flex:1;padding:9px 2px;font-size:13px;background:#2b2520;border:3px solid;border-color:#6d665c #332e28 #221e1a #575047}
+#dg .dg-etabs button.on,#dg .dg-sub button.on{background:#5a3b14;color:#ffe9ad;border-color:#ffe08a #b7771c #8a5510 #e5ae45}
+.dg-egrid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+#dg .dg-egrid button,#dg .dg-eclose{min-height:40px;background:#0b1c27;border:2px solid #38596a}#dg .dg-egrid button.on{border-color:#ffb52e;background:#35251a}
+.dg-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dg-pair>div{align-content:start;background:#0b1c2799;padding:6px;gap:6px}#dg .dg-pair .dg-slot{width:50px;height:50px}
+</style>
 <div id="dg"><div id="dgStage"></div></div>
 <script>
 (()=>{
@@ -477,14 +494,13 @@ const slotHTML=(x,i)=>`<button class="dg-slot r-${x.r}${x.has?'':' locked'}" dat
 function popup(x,self){stage.querySelector('.dg-pop')?.remove();const z=document.createElement('div');z.className='dg-pop';const others=x.owners.filter(q=>q.id!==self);
 z.innerHTML=`<div class="dg-card r-${x.r}${x.has?'':' locked'}" role="dialog" aria-label="${esc(x.name)}"><button class="dg-close">Close ✕</button><div class="dg-art"><img src="${esc(asset(x.imageUrl))}" alt=""></div><div class="dg-iname">${esc(x.name)}</div><span class="dg-tag">${RAR[x.r].n} · ${RAR[x.r].w} Power</span>${x.has?'':'<span class="dg-lock">🔒 Locked</span>'}<p>${esc(x.legend||x.description||(x.type==='cape'?'A cape for your skin.':'A badge.'))}</p><div>${self==null?'Owned by':'Also owned by'}</div><div class="dg-owners">${others.map(q=>`<button data-owner="${q.id}">${head(q,20)} ${esc(nm(q))}</button>`).join('')||'<span>No one else</span>'}</div></div>`;
 z.onclick=e=>{if(e.target===z||e.target.closest('.dg-close'))z.remove()};
-z.querySelectorAll('[data-owner]').forEach(b=>b.onclick=()=>{tab='player';rival=null;picking=false;pick.player=Number(b.dataset.owner);draw()});stage.appendChild(z)}
+z.querySelectorAll('[data-owner]').forEach(b=>b.onclick=()=>{tab='player';rival=null;picking=false;pick.player=Number(b.dataset.owner);draw()});stage.querySelector('.dg-body').appendChild(z)}
 const linkKind=l=>{const t=(l.url+' '+l.label).toLowerCase();return/youtu/.test(t)?'youtube':/twitch/.test(t)?'twitch':/discord/.test(t)?'discord':'other'};
-function compareHTML(p,o,list){if(picking)return`<h4>Compare ${esc(nm(p))} with…</h4><div class="dg-pane"><div class="dg-slots">${list.filter(q=>q.id!==p.id).map(q=>`<button class="dg-who" data-rival="${q.id}">${head(q)}<span>${esc(nm(q))}</span></button>`).join('')}</div></div><div class="dg-sub"><button data-exit class="on">Cancel</button></div>`;
+function compareHTML(p,o,list){if(picking)return`<h4>Compare ${esc(nm(p))} with…</h4><div class="dg-pane"><div class="dg-slots">${list.filter(q=>q.id!==p.id).map(q=>`<button class="dg-who" data-rival="${q.id}">${face(q,48)}<span>${esc(nm(q))}</span></button>`).join('')}</div></div><div class="dg-sub"><button data-exit class="on">Cancel</button></div>`;
 const A=['badge','cape'].map(t=>itemsOf(p,t)),B=['badge','cape'].map(t=>itemsOf(o,t)),pa=powerOf(A.flat()),pb=powerOf(B.flat()),flat=[];
-const col=(q,v,a)=>`<div>${head(q,32)}<div>${esc(nm(q))}</div><span class="dg-power">${v}</span>Power<div>Badges ${a[0].filter(x=>x.has).length}, capes ${a[1].filter(x=>x.has).length}</div></div>`;
-const sec=(i,label)=>{const bk=new Set(B[i].filter(x=>x.has).map(x=>x.key)),ak=new Set(A[i].filter(x=>x.has).map(x=>x.key));
-return[[`Both have these ${label}`,A[i].filter(x=>x.has&&bk.has(x.key))],[`Only ${nm(p)}`,A[i].filter(x=>x.has&&!bk.has(x.key))],[`Only ${nm(o)}`,B[i].filter(x=>x.has&&!ak.has(x.key))]].map(([h,a])=>`<h4>${esc(h)}<small>${a.length}</small></h4><div class="dg-slots">${a.map(x=>slotHTML(x,flat.push(x)-1)).join('')||'<span class="dg-off">None</span>'}</div>`).join('')};
-const body=sec(0,'badges')+sec(1,'capes');compareHTML.items=flat;
+const col=(q,v,a)=>`<div>${face(q,48)}<div>${esc(nm(q))}</div><span class="dg-power">${v}</span>Power<div>Badges ${a[0].filter(x=>x.has).length}, capes ${a[1].filter(x=>x.has).length}</div></div>`;
+const sec=(i,label)=>`<h4>${label}</h4><div class="dg-pair">${[A[i],B[i]].map(l=>`<div class="dg-slots">${l.filter(x=>x.has).map(x=>slotHTML(x,flat.push(x)-1)).join('')||'<small>None</small>'}</div>`).join('')}</div>`;
+const body=sec(0,'Badges')+sec(1,'Capes');compareHTML.items=flat;
 return`<div class="dg-vs">${col(p,pa,A)}${col(o,pb,B)}</div><div>${pa===pb?'Power is tied':`${esc(nm(pa>pb?p:o))} leads by ${Math.abs(pa-pb)} Power`}</div><div class="dg-pane">${body}</div><div class="dg-sub"><button data-change>Change player</button><button data-exit class="on">Exit compare ✕</button></div>`}
 const ik=x=>String(x.slug||x.id);
 const publics=()=>data.players.filter(p=>p.isPublicProfile!==false);
@@ -539,6 +555,66 @@ Tripped|120,30,120,30,-35,8,30,8,-20,0,0,65,0,50
 Handstand|0,170,0,170,0,10,0,10,-20,0,0,0,0,0,180
 Cartwheel|0,150,0,150,0,40,0,40,0,0,0,0,4,0,70
 Moonwalk|-15,15,35,10,25,0,-20,0,10,0,0,8,0,-75`.split('\n').map(l=>{const[n,v]=l.split('|');return{n,id:n.toLowerCase().replace(/ /g,'-'),v:Array.from({length:15},(_,i)=>+v.split(',')[i]||0)}});
+const KEY={a:[0,1],b:[2,3],c:[4,5],d:[6,7],h:[8,9,10],w:[11,12,13,14],e:[15,16],i:[17,18],k:[19,20]};
+const pv=s=>{const v=Array(21).fill(0);s.split(' ').forEach(t=>{const at=KEY[t[0]];if(at)t.slice(1).split(',').forEach((n,i)=>v[at[i]]=+n)});return v};
+POSES.forEach(p=>{p.g='Poses';p.v.push(0,0,0,0,0,0)});
+Object.entries({'arms-crossed':'a15,-4 b15,-4 e95,110 i80,80 h4','thinking':'a30,-6 e125 i35 b15,-6 e0,85 i0,80 h12,0,10','salute':'a80,30 e130 i40','facepalm':'a65,-6 e135 i30 h28','shrug':'a5,22 b5,22 e85,85 i-55,-55 h0,0,14','flex':'a0,90 b0,90 e105,105 i-90,-90','dab':'a95,-35 e110 i25 b10,125 h35,-25','kneel':'c90 k90,95 h8 w8','proposal':'c90 k90,95 a80 e25 h-10','run':'a50,8 b-50,8 c-30 d55 e85,85 k80,35 w18,2','fighter':'a45,8 b55,5 c-20,8 d25,8 e110,105 i25,25 k15,25 h8 w8,0,25','sneak':'a15,6 b15,6 c15 d15 e15,15 k30,30 h-5 w28'}).forEach(([id,t])=>POSES.find(p=>p.id===id).v=pv(t));
+/* Emotes swing between two keyframes: name|from|to|milliseconds|spin */
+Object.entries({Greetings:`Hello|a0,150 e10|a0,150 e55 i-60|600
+Big wave|a0,135 b0,135|a0,170 b0,110 w0,0,0,6|800
+Little wave|a80,15 e70 i-30|a80,15 e70 i30|500
+Bow down|h0|w55 h25 a-25,8 b-25,8|2400
+Curtsy|a10,35 b10,35|a10,45 b10,45 c-25 k0,40 w12 h20|1800
+Nod yes|h-10|h25|500
+Shake no|h0,-35|h0,35|700
+Blow kiss|a80,-10 e135 i25|a90,10 e10 h-10|1500
+Come here|a85 e10|a85 e115|600
+High five|a150,15 e40|a165,10 w8|700
+Salute snap|a0,4|a80,30 e130 i40|1400
+Heart hands|a0,150 b0,150 e50,50 i80,80 h0,0,-12|a0,150 b0,150 e65,65 i80,80 h0,0,12|1600`,
+Dances:`Groove|a40,20 e90 b-10,20 w0,0,-15|a-10,20 b40,20 e0,90 w0,1,15|700
+Raise the roof|a0,145 b0,145 e60,60|a0,165 b0,165 e5,5 w0,2|500
+Disco fever|a0,145 h-10,-25|a40,-30 h15,20 w0,1|800
+The robot|a90 e0 b0 e0,90 h0,-30|a0 e90 b90 h0,30|900
+Arm wave|a0,90 b0,90 e0,70 i0,-90|a0,90 b0,90 e70,0 i-90,0|900
+Twist|a40,25 b40,25 e90,90 w0,0,-35|a40,25 b40,25 e90,90 k30,30 w0,0,35|600
+Jumping jacks|a0,10 b0,10|a0,160 b0,160 c0,28 d0,28 w0,4|700
+Spin|a0,80 b0,80|a0,100 b0,100|1600|1
+Chicken|a0,30 b0,30 e130,130 i40,40 h10|a0,75 b0,75 e130,130 i40,40 k35,35 h-10|450
+Headbang|a60,10 e90 h-20|a60,10 e90 h45 w15|420
+Can can|c0 a0,70 b0,70|c95 k25 a0,70 b0,70 w-8,2|600
+Sway|a0,165 b0,140 w0,0,0,-8|a0,140 b0,165 w0,0,0,8|1500
+Runway|a10,8 b-10,8 c28 d-28 w0,0,-8|a-10,8 b10,8 c-28 d28 w0,0,8|1000`,
+Action:`Sprint|a75,8 b-75,8 c-50 d60 e90,90 k90,30 w20|a-75,8 b75,8 c60 d-50 e90,90 k30,90 w20,2|500
+March|a60 b-30 c80 k80 |a-30 b60 d80 k0,80|800
+Swim|a0,10 w70,6|a180,25 w70,6 c-15 d15|1200
+Fly|a0,70 b0,70 c-15 d-5 w30,10|a0,120 b0,120 c-5 d-15 w30,13|1000
+Hop|k40,40 a-20,10 b-20,10 w10|a20,130 b20,130 w0,9|650
+Backflip ready|a-60,8 b-60,8 c35 d35 k70,70 w35|a170,10 b170,10 w-8,8|1100
+Combo punch|a90 b40,8 e0,115 w0,0,30 d25|a40,8 b90 e115 w0,0,-30 d25|420
+Roundhouse|a40,30 b40,30 k40|c0,95 a-20,60 b30,30 w0,1,80|900
+Chop wood|a165,-15 b165,-15 e40,40|a45,-15 b45,-15 w25 k15,15|900
+Mining|a150 e50 w-5|a40 e10 w15|500
+Row|a85 b85 e0 w-10 c90 d90|a40 b40 e115,115 w15 c90 d90|1300
+Shoot bow|a90,-8 b90,35 e0,0 h0,-20 w0,0,40|a90,-25 e110 b90,35 h0,-20 w0,0,40|1400
+Cartwheel loop|a0,160 b0,160 c0,35 d0,35|a0,160 b0,160 c0,45 d0,45 w0,3|1800|2`,
+Moods:`Laughing|a40,-5 b40,-5 e100,100 i50,50 h-20 w-8|a40,-5 b40,-5 e100,100 i50,50 h5 w8|350
+Crying|a70 b70 e135,135 i20,20 h25,-6|a70 b70 e135,135 i20,20 h35,6|500
+Angry|a0,20 b0,20 e40,40 h12,-10|a15,25 b15,25 e60,60 h12,10 c40 k60|350
+Cheering|a10,140 b10,140 e10,10|a10,170 b10,170 w0,6 k20,20|450
+Sleepy|h15,0,15 a5 b5|h40,0,20 w10|2600
+Scared|a75,-15 b75,-15 e110,110 w-12,0,-4|a75,-15 b75,-15 e110,110 w-12,0,4|160
+Confused|a50 e140 i20 h0,-20,18|a55 e130 i20 h0,20,-18|1800
+Clapping|a75,8 b75,8 e20,20 i0,0|a75,-8 b75,-8 e20,20 i45,45|320
+Love struck|a35,-10 b35,-10 e105,105 i70,70 h-8,0,-15|a35,-10 b35,-10 e105,105 i70,70 h-8,0,15 w0,1|1700
+Proud|a-10,35 b-10,35 h-5 i70,70 e70,70|h-18 a-10,35 b-10,35 e70,70 i70,70 w-6|1800
+Look around|h0,-60|h5,60|2600
+Stretch|a0,10 b0,10|a0,175 b0,175 h-25 w-12|2800`}).forEach(([g,list])=>list.split('\n').forEach(l=>{const[n,a,b,ms,spin]=l.split('|');POSES.push({n,g,id:'e-'+n.toLowerCase().replace(/ /g,'-'),v:pv(a),b:pv(b),ms:+ms,spin:+spin||0})}));
+const GROUPS=[...new Set(POSES.map(p=>p.g))];let poseTab='Poses';
+const face=(p,size=40)=>p.profileImageUrl?`<img class="dg-face" style="width:${size}px;height:${size}px" src="${esc(asset(p.profileImageUrl))}" alt="">`:head(p,size);
+function posePanel(cur,pick){const old=stage.querySelector('.dg-emotes');if(old)return old.remove();const z=document.createElement('div');z.className='dg-emotes';stage.querySelector('.dg-body').appendChild(z);
+const fill=()=>{z.innerHTML=`<div class="dg-etabs">${GROUPS.map(g=>`<button data-g="${g}" class="${g===poseTab?'on':''}">${g}</button>`).join('')}</div><div class="dg-egrid">${POSES.filter(p=>p.g===poseTab).map(p=>`<button data-p="${p.id}" class="${p.id===cur?'on':''}">${p.n}</button>`).join('')}</div><button class="dg-eclose">Close ✕</button>`;
+z.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{poseTab=b.dataset.g;fill()});z.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{cur=b.dataset.p;pick(cur);z.querySelectorAll('[data-p]').forEach(q=>q.classList.toggle('on',q===b))});z.querySelector('.dg-eclose').onclick=()=>z.remove()};fill()}
 const poseOf=p=>POSES.find(x=>x.id===p.pose)||POSES[0];
 const poseOpts=v=>POSES.map(x=>`<option value="${x.id}" ${x.id===v?'selected':''}>${x.n}</option>`).join('');
 const isEditor=()=>{try{return sessionStorage.getItem('reawakeningEditorOn')==='1'}catch(e){return false}};
@@ -552,21 +628,23 @@ const capes=itemsOf(p,'cape'),badges=itemsOf(p,'badge'),all=[...capes,...badges]
 if(rival===p.id||!list.some(x=>x.id===rival))rival=null;const other=list.find(x=>x.id===rival),cmp=picking||!!other;
 const slot=x=>slotHTML(x,all.indexOf(x));
 const count=a=>`${a.filter(x=>x.has).length}/${a.length}`;
-shell(`<div class="dg-wheel" aria-label="Choose a player">${list.map(x=>{const n=esc(x.displayName||x.gamertag);return`<button class="dg-who ${x.id===p.id?'on':''}" data-who="${x.id}" title="${n}">${head(x)}<span>${n}</span></button>`}).join('')}</div>
-<div class="dg-model"><canvas id="dgCanvas" aria-label="${esc(name)} on a grass platform. Drag to turn."></canvas>${cmp?'':`<button class="dg-cmp">⇄ Compare</button><select id="dgPose" aria-label="Pose">${poseOpts(poseOf(p).id)}</select>`}</div>
+shell(`<div class="dg-wheel" aria-label="Choose a player">${Array(list.length>1?2*Math.ceil(6/list.length)+1:1).fill(list).flat().map(x=>{const n=esc(x.displayName||x.gamertag);return`<button class="dg-who ${x.id===p.id?'on':''}" data-who="${x.id}" title="${n}">${face(x,52)}<span>${n}</span></button>`}).join('')}</div>
+<div class="dg-model"><canvas id="dgCanvas" aria-label="${esc(name)} on a grass platform. Drag to turn."></canvas>${cmp?'':`${p.statusLabel?`<div class="dg-say">${esc(p.statusLabel)}</div>`:''}<div class="dg-bar"><button class="dg-cmp">⇄ Compare</button><button id="dgPose">Poses and emotes</button></div>`}</div>
 <aside class="dg-side">${cmp?compareHTML(p,other,list):`<header>${head(p,40)}<div><div class="dg-name">${esc(name)}</div><div class="${on?'dg-on':'dg-off'}">● ${on?'Active':'Not active'}${title?' · '+esc(title):''}</div></div><div class="dg-score"><span class="dg-power">${power}</span>Power</div></header>
 <div class="dg-sub">${[['badges','Badges '+count(badges)],['capes','Capes '+count(capes)],['about','About']].map(([k,n])=>`<button data-side="${k}">${n}</button>`).join('')}</div>
 <div class="dg-pane" data-pane="badges"><div class="dg-slots">${badges.map(slot).join('')}</div></div>
 <div class="dg-pane" data-pane="capes"><div class="dg-slots">${capes.map(slot).join('')}</div></div>
-<div class="dg-pane" data-pane="about">${p.statusLabel?`<div class="dg-say">${esc(p.statusLabel)}</div>`:''}<div class="dg-bio">${esc(p.bio||'No biography yet.')}</div><div class="dg-links">${(p.links||[]).map(l=>`<a class="l-${linkKind(l)}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div></div>
+<div class="dg-pane" data-pane="about"><div class="dg-bio">${esc(p.bio||'No biography yet.')}</div><div class="dg-links">${(p.links||[]).map(l=>`<a class="l-${linkKind(l)}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div></div>
 `}</aside>`,'dg-people');
 
 const wheel=stage.querySelector('.dg-wheel'),btns=[...wheel.children],mid=b=>b.offsetTop+b.offsetHeight/2;
 const fade=()=>btns.forEach(b=>{const d=Math.min(1,Math.abs(mid(b)-wheel.scrollTop-wheel.clientHeight/2)/(wheel.clientHeight/2));b.style.opacity=1-d*.75;b.style.transform=`translateX(${-d*d*22}px) scale(${1-d*.3})`});
 const choose=id=>{if(id!==p.id){pick[key]=id;draw()}};
-wheel.scrollTop=mid(wheel.querySelector('.on'))-wheel.clientHeight/2;fade();
+const n=list.length,home=n>1?Math.ceil(6/n)*n:0,loop=n>1?btns[n].offsetTop-btns[0].offsetTop:0;
+wheel.scrollTop=mid(btns[home+list.indexOf(p)])-wheel.clientHeight/2;fade();
+const wrap=()=>{if(!loop)return;const c=wheel.scrollTop+wheel.clientHeight/2,first=btns[home].offsetTop-3;if(c<first)wheel.scrollTop+=loop;else if(c>=first+loop)wheel.scrollTop-=loop};
 let timer,touched=false;['pointerdown','wheel','touchstart'].forEach(e=>wheel.addEventListener(e,()=>touched=true,{passive:true}));
-wheel.onscroll=()=>{fade();clearTimeout(timer);if(touched)timer=setTimeout(()=>{if(!wheel.isConnected)return;const c=wheel.scrollTop+wheel.clientHeight/2;choose(Number(btns.reduce((a,b)=>Math.abs(mid(b)-c)<Math.abs(mid(a)-c)?b:a).dataset.who))},350)};
+wheel.onscroll=()=>{wrap();fade();clearTimeout(timer);if(touched)timer=setTimeout(()=>{if(!wheel.isConnected)return;const c=wheel.scrollTop+wheel.clientHeight/2;choose(Number(btns.reduce((a,b)=>Math.abs(mid(b)-c)<Math.abs(mid(a)-c)?b:a).dataset.who))},350)};
 btns.forEach(b=>b.onclick=()=>{clearTimeout(timer);choose(Number(b.dataset.who))});
 
 const on1=(q,f)=>stage.querySelectorAll(q).forEach(b=>b.onclick=()=>f(b));
@@ -575,7 +653,7 @@ if(!cmp){on1('[data-side]',b=>show(b.dataset.side));show(side)}
 const m=model(other?[p,other]:[p]);wantCape=m;
 on1('[data-item]',b=>{const x=(cmp?compareHTML.items:all)[Number(b.dataset.item)];if(!cmp&&x.has&&x.type==='cape')m.set(x.slug);popup(x,cmp||team?null:p.id)});
 on1('.dg-cmp,[data-change]',()=>{picking=true;draw()});on1('[data-exit]',()=>{picking=false;rival=null;draw()});on1('[data-rival]',b=>{picking=false;rival=Number(b.dataset.rival);draw()});
-if(!cmp)$('dgPose').onchange=e=>{m.pose(e.target.value);if(isEditor()){p.pose=e.target.value;persist()}}}
+if(!cmp){let cur=poseOf(p).id;$('dgPose').onclick=()=>posePanel(cur,id=>{cur=id;m.pose(id);if(isEditor()){p.pose=id;persist()}})}}
 
 /* Own renderer: textured boxes in plain WebGL (per-pixel depth), drawn over the 2D platform */
 let GL;
@@ -593,24 +671,25 @@ if(p.skinImageUrl)load(asset(p.skinImageUrl),i=>a.skin={img:i,old:i.height*2===i
 a.set=slug=>{const k=(data.capes||[]).find(x=>x.slug===slug);if(k)load(asset(k.textureUrl||`manus-storage/capes-textures/${slug}.png`),i=>a.cape={img:i})};a.set(p.defaultCapeSlug||'');return a});
 const rx=(v,a)=>[v[0],v[1]*Math.cos(a)-v[2]*Math.sin(a),v[1]*Math.sin(a)+v[2]*Math.cos(a)],ry=(v,a)=>[v[0]*Math.cos(a)+v[2]*Math.sin(a),v[1],v[2]*Math.cos(a)-v[0]*Math.sin(a)],rz=(v,a)=>[v[0]*Math.cos(a)-v[1]*Math.sin(a),v[0]*Math.sin(a)+v[1]*Math.cos(a),v[2]];
 const about=(v,o,f)=>f(v.map((n,i)=>n-o[i])).map((n,i)=>n+o[i]);
-function boxes(A,t){const{p,pose,skin,cape}=A,[ra,ro,la,lo,rf,rs,lf,ls,hx,hy,hz,lean,hop,turn,roll]=pose.v.map((n,i)=>i===12?n:n*Math.PI/180),out=[];
+function boxes(A,t){const{p,pose,skin,cape}=A,m=pose.b?(1-Math.cos(A.t*2*Math.PI/pose.ms))/2:0,spin=pose.spin?A.t/pose.ms*2*Math.PI:0,[ra,ro,la,lo,rf,rs,lf,ls,hx,hy,hz,lean,hop,turn,roll,re,le,ri,li,rk,lk]=pose.v.map((n,i)=>(pose.b?n+(pose.b[i]-n)*m:n)*(i===12?1:Math.PI/180)),out=[];
 const up=v=>about(v,[0,12,0],q=>rx(q,lean));
-const add=(tex,size,min,uv,move,over,grow=0)=>{const[w,h,d]=size,[x0,y0,z0]=min.map(n=>n-grow),x1=min[0]+w+grow,y1=min[1]+h+grow,z1=min[2]+d+grow;
+const add=(tex,size,min,uv,move,over,grow=0,off=0)=>{const[w,h,d]=size,[x0,y0,z0]=min.map(n=>n-grow),x1=min[0]+w+grow,y1=min[1]+h+grow,z1=min[2]+d+grow;
 const F=[[[x0,y1,z1],[x1,y1,z1],[x0,y0,z1],d,d,w,h,0],[[x1,y1,z0],[x0,y1,z0],[x1,y0,z0],2*d+w,d,w,h,2],[[x0,y1,z0],[x0,y1,z1],[x0,y0,z0],0,d,d,h,1],[[x1,y1,z1],[x1,y1,z0],[x1,y0,z1],d+w,d,d,h,1],[[x0,y1,z0],[x1,y1,z0],[x0,y1,z1],d,0,w,d,0],[[x0,y0,z1],[x1,y0,z1],[x0,y0,z0],d+w,0,w,d,2]];
-out.push({tex,faces:F.map(([a,b,e,u,v,sw,sh,s])=>({pts:[a,b,e].map(q=>move(q)),src:[uv[0]+u,uv[1]+v,sw,sh],s}))})};
-const part=(size,min,uv,ov,move,grow=.25+min[0]*.002)=>{add(skin,size,min,uv,move);if(ov&&!(skin.old&&ov[1]>16))add(skin,size,min,ov,move,true,grow)};
+out.push({tex,faces:F.map(([a,b,e,u,v,sw,sh,s],i)=>({pts:[a,b,e].map(q=>move(q)),src:[uv[0]+u,uv[1]+v+(i<4?off:0),sw,sh],s}))})};
+const part=(size,min,uv,ov,move,grow=.25+min[0]*.002,off=0)=>{add(skin,size,min,uv,move,false,0,off);if(ov&&!(skin.old&&ov[1]>16))add(skin,size,min,ov,move,true,grow,off)};
+const limb=(w,x,y,uv,ov,bend,inward,move)=>{const g=.25+x*.002;if(!bend&&!inward)return part([w,12,4],[x,y,-2],uv,ov,move,g);const j=[x+w/2,y+6,0];part([w,6,4],[x,y+6,-2],uv,ov,move,g);part([w,6,4],[x,y,-2],uv,ov,v=>move(about(v,j,q=>ry(rx(q,bend),inward))),g-.01,6)};
 const aw=p.skinModel==='slim'?3:4,sway=Math.sin(t/700)*.035;
 part([8,8,8],[-4,24,-4],[0,0],[32,0],v=>up(about(v,[0,24,0],q=>ry(rz(rx(q,hx),hz),hy))),.5);
 part([8,12,4],[-4,12,-2],[16,16],[16,32],up);
-const arm=(s,f,o,uv,ov)=>part([aw,12,4],[s<0?-4-aw:4,12,-2],uv,ov,v=>up(about(v,[s*5,22,0],q=>rz(rx(q,-f),s*(o+sway)))));
-arm(-1,ra,ro,[40,16],[40,32]);arm(1,la,lo,skin.old?[40,16]:[32,48],[48,48]);
-const leg=(s,f,o,uv,ov)=>part([4,12,4],[s<0?-4:0,0,-2],uv,ov,v=>about(v,[s*2,12,0],q=>rz(rx(q,-f),s*o)));
-leg(-1,rf,rs,[0,16],[0,32]);leg(1,lf,ls,skin.old?[0,16]:[16,48],[0,48]);
+const arm=(s,f,o,e,i,uv,ov)=>limb(aw,s<0?-4-aw:4,12,uv,ov,-e,-s*i,v=>up(about(v,[s*5,22,0],q=>rz(rx(q,-f),s*(o+sway)))));
+arm(-1,ra,ro,re,ri,[40,16],[40,32]);arm(1,la,lo,le,li,skin.old?[40,16]:[32,48],[48,48]);
+const leg=(s,f,o,k,uv,ov)=>limb(4,s<0?-4:0,0,uv,ov,k,0,v=>about(v,[s*2,12,0],q=>rz(rx(q,-f),s*o)));
+leg(-1,rf,rs,rk,[0,16],[0,32]);leg(1,lf,ls,lk,skin.old?[0,16]:[16,48],[0,48]);
 /* cape hangs just outside the jacket layer and swings out of the way of legs */
 const flare=rf>1&&lf>1?1:.14+Math.max(0,-rf,-lf)*.8;
 if(cape)add(cape,[10,16,1],[-5,8,-3.4],[0,0],v=>up(about(about(v,[0,16,-2.9],q=>ry(q,Math.PI)),[0,24,-2.4],q=>rx(q,flare+sway))));
-let low=99;out.forEach(b=>b.faces.forEach(f=>{f.pts=f.pts.map(v=>about(v,[0,16,0],q=>rz(q,roll)));const[a,b2,e]=f.pts;[a,b2,e,b2.map((n,i)=>n+e[i]-a[i])].forEach(v=>low=Math.min(low,v[1]))}));
-return{out,lift:hop-low,turn}}
+let low=99;out.forEach(b=>b.faces.forEach(f=>{f.pts=f.pts.map(v=>about(v,[0,16,0],q=>rz(q,roll+(pose.spin===2?spin:0))));const[a,b2,e]=f.pts;[a,b2,e,b2.map((n,i)=>n+e[i]-a[i])].forEach(v=>low=Math.min(low,v[1]))}));
+return{out,lift:hop-low,turn:turn+(pose.spin===1?spin:0)}}
 function frame(t){if(!c.isConnected||!root.classList.contains('show'))return;view.raf=requestAnimationFrame(frame);
 const W=c.clientWidth,H=c.clientHeight,r=devicePixelRatio||1;if(!W||!H)return;const cw=Math.round(W*r),ch=Math.round(H*r);if(c.width!==cw)c.width=cw;if(c.height!==ch)c.height=ch;
 g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);g.imageSmoothingEnabled=true;
@@ -621,12 +700,12 @@ const xs=actors.length>1?[620,960]:[790];
 if(G){if(G.c.width!==cw||G.c.height!==ch){G.c.width=cw;G.c.height=ch}G.g.viewport(0,0,cw,ch);G.g.clear(G.g.COLOR_BUFFER_BIT|G.g.DEPTH_BUFFER_BIT)}
 actors.forEach((A,n)=>{const fx=ox+xs[n]*k;g.fillStyle='#0005';g.beginPath();g.ellipse(fx,fy,9*U,3.6*U,0,0,7);g.fill();
 if(A.pic){const s=20*U;g.drawImage(A.pic,fx-s/2,fy-s,s,s)}if(!A.skin||!G)return;
-const{out,lift,turn}=boxes(A,still?0:t),gl=G.g;
+A.top=fy-30*U;const{out,lift,turn}=(A.t=still&&!A.pose.b?0:t,boxes(A,still?0:t)),gl=G.g;
 const proj=v=>{const[x,y,z]=ry([v[0],v[1]+lift,v[2]],yaw+turn);return[(fx+x*U)/cw*2-1,1-(fy-(y*cp-z*sp)*U)/ch*2,-(z*cp+y*sp)/120]};
 out.forEach(b=>{const img=b.tex.img,u1=img.width/64,arr=[];b.faces.forEach(f=>{const[a,x,y]=f.pts.map(proj),d=x.map((q,i)=>q+y[i]-a[i]),[u,v,w,h]=f.src.map(q=>q*u1),sh=1-[0,.18,.34][f.s],tw=img.width,th=img.height;
 const V=[[a,u,v],[x,u+w,v],[y,u,v+h],[y,u,v+h],[x,u+w,v],[d,u+w,v+h]];V.forEach(([q,s,tt])=>arr.push(...q,s/tw,tt/th,sh))});
-texture(G,img);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STREAM_DRAW);gl.drawArrays(gl.TRIANGLES,0,arr.length/6)})});
-if(G)g.drawImage(G.c,0,0)}
+for(let j=0;j<arr.length;j+=6)A.top=Math.min(A.top,(1-arr[j+1])*ch/2);texture(G,img);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STREAM_DRAW);gl.drawArrays(gl.TRIANGLES,0,arr.length/6)})});
+if(G)g.drawImage(G.c,0,0);const say=c.parentNode.querySelector('.dg-say');if(say){const y=(actors[0].top??fy-32*U)/r-14,old=say.y??y;say.y=y<old?y:old+(y-old)*.06;say.style.top=Math.max(say.offsetHeight+4,say.y)+'px'}}
 c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointerup=c.onpointercancel=()=>drag=null;
 c.onpointermove=e=>{if(!drag)return;yaw+=(innerHeight>innerWidth?e.clientY-drag[1]:e.clientX-drag[0])/80;drag=[e.clientX,e.clientY]};
 view.raf=requestAnimationFrame(frame);return{set:actors[0].set,pose:id=>actors[0].pose=poseOf({pose:id})}}
