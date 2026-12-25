@@ -383,7 +383,7 @@ fetch('./players-data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('H
 .dg-power{font-size:34px;line-height:1.1;color:#59d2ff;text-shadow:3px 3px #06202c;overflow-wrap:anywhere}
 .dg-on{color:#72e58c}.dg-off{color:#97a3aa}h4{margin:14px 0 8px;font-weight:400;text-transform:uppercase;color:#bcd}
 .dg-slots{display:flex;flex-wrap:wrap;gap:9px}
-.r-unique{--r:#ff9d1e;--rb:#8a4a0c}.r-rare{--r:#4a9bff;--rb:#17447d}.r-common{--r:#a08a74;--rb:#54463a}
+.r-common{--r:#a8a29a;--rb:#4a4640}.r-uncommon{--r:#5fd45f;--rb:#1d5a2a}.r-rare{--r:#4a9bff;--rb:#17447d}.r-epic{--r:#b46bff;--rb:#4a2080}.r-legendary{--r:#ff9d1e;--rb:#8a4a0c}.r-mythical{--r:#ff4d6d;--rb:#7c1530}.r-unique{--r:#4ff5e0;--rb:#0d6a68}
 #dg .dg-slot{position:relative;width:58px;height:58px;padding:5px;border:3px solid var(--r);background:radial-gradient(circle at 50% 35%,var(--r),var(--rb) 75%);box-shadow:inset 0 0 0 2px #0007;transition:transform .15s,box-shadow .15s,border-color .15s}
 .dg-slot img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 #dg .dg-slot.locked{background:#10181d;border-color:var(--rb)}.dg-slot.locked img,.dg-card.locked .dg-art img{filter:grayscale(1) brightness(.35)}
@@ -430,6 +430,19 @@ fetch('./players-data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('H
 .dg-sub{display:flex;gap:8px}#dg .dg-sub button{flex:1;padding:10px 4px;border-bottom:3px solid #38596a}#dg .dg-sub button.on{border-color:#ff9d1e;background:#35251a}
 .dg-pane{flex:1;min-height:0;overflow:auto;padding:4px}.dg-pane[hidden],#dgItem[hidden]{display:none}.dg-pane a{color:#8fdcff;margin-right:12px}.dg-pane p{white-space:pre-wrap}.dg-pane .dg-slots{gap:12px}
 #dgItem{flex:none;height:138px;overflow:auto}#dgItem .dg-card{margin:0;text-align:left;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;min-height:100%;border:2px solid var(--r)}#dgItem .dg-card p{margin:6px 0}#dgItem .dg-owners{justify-content:flex-start;max-height:none}#dgItem .dg-iname{margin-top:0}
+.dg-say{position:relative;margin:4px 0 16px;padding:10px 14px;background:#eef6f8;color:#12242d;border-radius:14px;width:fit-content;max-width:100%;overflow-wrap:anywhere;font-size:16px}
+.dg-say::after{content:'';position:absolute;left:18px;top:100%;border:8px solid transparent;border-top-color:#eef6f8;border-bottom:0}
+.dg-bio{background:#102a38;border:2px solid #38596a;box-shadow:0 4px 0 #06131b;padding:12px 14px;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dg-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#dg .dg-links a{margin:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;color:#fff;text-decoration:none;background:#35505f;box-shadow:inset 0 -4px #0005;font-size:16px}
+#dg .dg-links .l-youtube{background:#d8231c}#dg .dg-links .l-twitch{background:#8a45f0}#dg .dg-links .l-discord{background:#5865f2;border-radius:12px}
+.l-youtube::before{content:'▶';background:#fff;color:#d8231c;padding:0 5px;border-radius:4px;font-size:11px}.l-twitch::before{content:'ıı';border:2px solid #fff;padding:0 4px;line-height:14px;border-bottom-right-radius:7px}.l-discord::before{content:'••';background:#fff;color:#5865f2;border-radius:9px;padding:0 5px;line-height:16px}
+.dg-pop{position:absolute;inset:0;z-index:5;background:#0006;display:flex;justify-content:flex-end}
+.dg-pop .dg-card{margin:0;width:440px;max-width:100%;height:100%;box-sizing:border-box;overflow:auto;border-left:4px solid var(--r);border-bottom:0;padding:14px 22px 22px;font-size:17px}
+.dg-pop .dg-art{height:96px}.dg-pop .dg-owners{max-height:none}.dg-pop p{overflow-wrap:anywhere}#dg .dg-pop .dg-close{display:block;margin-left:auto;padding:8px 14px;border:2px solid #fff6}
+#dg .dg-cmp{position:absolute;top:8px;left:8px;padding:8px 14px;border:2px solid #ff9d1e;background:#35251a}
+.dg-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.dg-vs>div{background:#0b1c27;border:2px solid #38596a;padding:6px;overflow-wrap:anywhere}.dg-vs .dg-power{display:block}
+.dg-vs .dg-head{display:none}.dg-vs .dg-power{font-size:28px}
 </style>
 <div id="dg"><div id="dgStage"></div></div>
 <script>
@@ -453,7 +466,26 @@ stage.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab
 
 function draw(){if(tab==='map')return shell('Coming soon','dg-soon');if(tab==='gallery')return gallery();people(tab==='team')}
 
-const RAR={unique:{n:'Unique',w:50},rare:{n:'Rare',w:20},common:{n:'Common',w:5}};
+const RAR=Object.fromEntries('Common:5,Uncommon:10,Rare:20,Epic:35,Legendary:50,Mythical:75,Unique:100'.split(',').map(x=>{const[n,w]=x.split(':');return[n.toLowerCase(),{n,w:+w}]}));
+const autoRar=n=>n<=1?'unique':n<=2?'mythical':n<=4?'legendary':n<=6?'epic':n<=9?'rare':n<=14?'uncommon':'common';
+let rival=null,picking=false;
+const nm=p=>p.displayName||p.gamertag;
+function itemsOf(p,type){const f=type==='cape'?'capes':'badges',mine=new Map((p[f]||[]).map(x=>[ik(x),x])),all=new Map((data[f]||[]).map(x=>[ik(x),x]));mine.forEach((x,k)=>{if(!all.has(k))all.set(k,x)});
+return[...all].map(([k,x])=>{const owners=publics().filter(q=>(q[f]||[]).some(y=>ik(y)===k));return{...x,key:type+k,type,has:mine.has(k),owners,r:RAR[x.rarity]?x.rarity:autoRar(owners.length)}}).sort((a,b)=>b.has-a.has||RAR[b.r].w-RAR[a.r].w)}
+const powerOf=a=>a.reduce((t,x)=>t+(x.has?RAR[x.r].w:0),0);
+const slotHTML=(x,i)=>`<button class="dg-slot r-${x.r}${x.has?'':' locked'}" data-item="${i}" title="${esc(x.name)}" aria-label="${esc(x.name)}, ${RAR[x.r].n}${x.has?'':', locked'}"><img loading="lazy" src="${esc(asset(x.imageUrl))}" alt=""></button>`;
+function popup(x,self){stage.querySelector('.dg-pop')?.remove();const z=document.createElement('div');z.className='dg-pop';const others=x.owners.filter(q=>q.id!==self);
+z.innerHTML=`<div class="dg-card r-${x.r}${x.has?'':' locked'}" role="dialog" aria-label="${esc(x.name)}"><button class="dg-close">Close ✕</button><div class="dg-art"><img src="${esc(asset(x.imageUrl))}" alt=""></div><div class="dg-iname">${esc(x.name)}</div><span class="dg-tag">${RAR[x.r].n} · ${RAR[x.r].w} Power</span>${x.has?'':'<span class="dg-lock">🔒 Locked</span>'}<p>${esc(x.legend||x.description||(x.type==='cape'?'A cape for your skin.':'A badge.'))}</p><div>${self==null?'Owned by':'Also owned by'}</div><div class="dg-owners">${others.map(q=>`<button data-owner="${q.id}">${head(q,20)} ${esc(nm(q))}</button>`).join('')||'<span>No one else</span>'}</div></div>`;
+z.onclick=e=>{if(e.target===z||e.target.closest('.dg-close'))z.remove()};
+z.querySelectorAll('[data-owner]').forEach(b=>b.onclick=()=>{tab='player';rival=null;picking=false;pick.player=Number(b.dataset.owner);draw()});stage.appendChild(z)}
+const linkKind=l=>{const t=(l.url+' '+l.label).toLowerCase();return/youtu/.test(t)?'youtube':/twitch/.test(t)?'twitch':/discord/.test(t)?'discord':'other'};
+function compareHTML(p,o,list){if(picking)return`<h4>Compare ${esc(nm(p))} with…</h4><div class="dg-pane"><div class="dg-slots">${list.filter(q=>q.id!==p.id).map(q=>`<button class="dg-who" data-rival="${q.id}">${head(q)}<span>${esc(nm(q))}</span></button>`).join('')}</div></div><div class="dg-sub"><button data-exit class="on">Cancel</button></div>`;
+const A=['badge','cape'].map(t=>itemsOf(p,t)),B=['badge','cape'].map(t=>itemsOf(o,t)),pa=powerOf(A.flat()),pb=powerOf(B.flat()),flat=[];
+const col=(q,v,a)=>`<div>${head(q,32)}<div>${esc(nm(q))}</div><span class="dg-power">${v}</span>Power<div>Badges ${a[0].filter(x=>x.has).length}, capes ${a[1].filter(x=>x.has).length}</div></div>`;
+const sec=(i,label)=>{const bk=new Set(B[i].filter(x=>x.has).map(x=>x.key)),ak=new Set(A[i].filter(x=>x.has).map(x=>x.key));
+return[[`Both have these ${label}`,A[i].filter(x=>x.has&&bk.has(x.key))],[`Only ${nm(p)}`,A[i].filter(x=>x.has&&!bk.has(x.key))],[`Only ${nm(o)}`,B[i].filter(x=>x.has&&!ak.has(x.key))]].map(([h,a])=>`<h4>${esc(h)}<small>${a.length}</small></h4><div class="dg-slots">${a.map(x=>slotHTML(x,flat.push(x)-1)).join('')||'<span class="dg-off">None</span>'}</div>`).join('')};
+const body=sec(0,'badges')+sec(1,'capes');compareHTML.items=flat;
+return`<div class="dg-vs">${col(p,pa,A)}${col(o,pb,B)}</div><div>${pa===pb?'Power is tied':`${esc(nm(pa>pb?p:o))} leads by ${Math.abs(pa-pb)} Power`}</div><div class="dg-pane">${body}</div><div class="dg-sub"><button data-change>Change player</button><button data-exit class="on">Exit compare ✕</button></div>`}
 const ik=x=>String(x.slug||x.id);
 const publics=()=>data.players.filter(p=>p.isPublicProfile!==false);
 /* Name|rArm fwd,out,lArm fwd,out,rLeg fwd,out,lLeg fwd,out,head down,turn,tilt,lean,hop,body turn,roll */
@@ -516,20 +548,18 @@ let wantCape=null,view={raf:0},side='badges';
 function people(team){const list=team?(data.team||[]):publics();const key=team?'team':'player';
 const p=list.find(x=>x.id===pick[key])||list[0];if(!p)return shell('Nobody here yet','dg-soon');pick[key]=p.id;wantCape=null;
 const name=p.displayName||p.gamertag,on=isActive(p,team),title=p.title||(team&&p.roleLabel)||'';
-const items=type=>{const f=type==='cape'?'capes':'badges',mine=new Map((p[f]||[]).map(x=>[ik(x),x])),all=new Map((data[f]||[]).map(x=>[ik(x),x]));mine.forEach((x,k)=>{if(!all.has(k))all.set(k,x)});
-return [...all].map(([k,x])=>{const owners=publics().filter(q=>(q[f]||[]).some(y=>ik(y)===k)),n=owners.length;return{...x,type,has:mine.has(k),owners,r:RAR[x.rarity]?x.rarity:n<=1?'unique':n<=5?'rare':'common'}}).sort((a,b)=>b.has-a.has||RAR[b.r].w-RAR[a.r].w)};
-const capes=items('cape'),badges=items('badge'),all=[...capes,...badges],owned=all.filter(x=>x.has);
-const power=owned.reduce((t,x)=>t+RAR[x.r].w,0);
-const slot=x=>`<button class="dg-slot r-${x.r}${x.has?'':' locked'}" data-item="${all.indexOf(x)}" title="${esc(x.name)}" aria-label="${esc(x.name)}, ${RAR[x.r].n}${x.has?'':', locked'}"><img loading="lazy" src="${esc(asset(x.imageUrl))}" alt=""></button>`;
+const capes=itemsOf(p,'cape'),badges=itemsOf(p,'badge'),all=[...capes,...badges],power=powerOf(all);
+if(rival===p.id||!list.some(x=>x.id===rival))rival=null;const other=list.find(x=>x.id===rival),cmp=picking||!!other;
+const slot=x=>slotHTML(x,all.indexOf(x));
 const count=a=>`${a.filter(x=>x.has).length}/${a.length}`;
 shell(`<div class="dg-wheel" aria-label="Choose a player">${list.map(x=>{const n=esc(x.displayName||x.gamertag);return`<button class="dg-who ${x.id===p.id?'on':''}" data-who="${x.id}" title="${n}">${head(x)}<span>${n}</span></button>`}).join('')}</div>
-<div class="dg-model"><canvas id="dgCanvas" aria-label="${esc(name)} on a grass platform. Drag to turn."></canvas><select id="dgPose" aria-label="Pose">${poseOpts(poseOf(p).id)}</select></div>
-<aside class="dg-side"><header>${head(p,40)}<div><div class="dg-name">${esc(name)}</div><div class="${on?'dg-on':'dg-off'}">● ${on?'Active':'Not active'}${title?' · '+esc(title):''}</div></div><div class="dg-score"><span class="dg-power">${power}</span>Power</div></header>
+<div class="dg-model"><canvas id="dgCanvas" aria-label="${esc(name)} on a grass platform. Drag to turn."></canvas>${cmp?'':`<button class="dg-cmp">⇄ Compare</button><select id="dgPose" aria-label="Pose">${poseOpts(poseOf(p).id)}</select>`}</div>
+<aside class="dg-side">${cmp?compareHTML(p,other,list):`<header>${head(p,40)}<div><div class="dg-name">${esc(name)}</div><div class="${on?'dg-on':'dg-off'}">● ${on?'Active':'Not active'}${title?' · '+esc(title):''}</div></div><div class="dg-score"><span class="dg-power">${power}</span>Power</div></header>
 <div class="dg-sub">${[['badges','Badges '+count(badges)],['capes','Capes '+count(capes)],['about','About']].map(([k,n])=>`<button data-side="${k}">${n}</button>`).join('')}</div>
 <div class="dg-pane" data-pane="badges"><div class="dg-slots">${badges.map(slot).join('')}</div></div>
 <div class="dg-pane" data-pane="capes"><div class="dg-slots">${capes.map(slot).join('')}</div></div>
-<div class="dg-pane" data-pane="about"><p class="dg-off">${esc(p.statusLabel||'')}</p><p>${esc(p.bio||'No biography yet.')}</p>${(p.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>
-<div id="dgItem" aria-live="polite"></div></aside>`,'dg-people');
+<div class="dg-pane" data-pane="about">${p.statusLabel?`<div class="dg-say">${esc(p.statusLabel)}</div>`:''}<div class="dg-bio">${esc(p.bio||'No biography yet.')}</div><div class="dg-links">${(p.links||[]).map(l=>`<a class="l-${linkKind(l)}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div></div>
+`}</aside>`,'dg-people');
 
 const wheel=stage.querySelector('.dg-wheel'),btns=[...wheel.children],mid=b=>b.offsetTop+b.offsetHeight/2;
 const fade=()=>btns.forEach(b=>{const d=Math.min(1,Math.abs(mid(b)-wheel.scrollTop-wheel.clientHeight/2)/(wheel.clientHeight/2));b.style.opacity=1-d*.75;b.style.transform=`translateX(${-d*d*22}px) scale(${1-d*.3})`});
@@ -539,33 +569,36 @@ let timer,touched=false;['pointerdown','wheel','touchstart'].forEach(e=>wheel.ad
 wheel.onscroll=()=>{fade();clearTimeout(timer);if(touched)timer=setTimeout(()=>{if(!wheel.isConnected)return;const c=wheel.scrollTop+wheel.clientHeight/2;choose(Number(btns.reduce((a,b)=>Math.abs(mid(b)-c)<Math.abs(mid(a)-c)?b:a).dataset.who))},350)};
 btns.forEach(b=>b.onclick=()=>{clearTimeout(timer);choose(Number(b.dataset.who))});
 
-const show=k=>{side=k;stage.querySelectorAll('[data-pane]').forEach(e=>e.hidden=e.dataset.pane!==k);stage.querySelectorAll('[data-side]').forEach(e=>e.classList.toggle('on',e.dataset.side===k));$('dgItem').hidden=k==='about'};
-const select=i=>{const x=all[i];if(!x){$('dgItem').innerHTML='';return}
-stage.querySelectorAll('[data-item]').forEach(b=>{const s=Number(b.dataset.item)===i;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)});
-const others=x.owners.filter(q=>q.id!==p.id||team);
-$('dgItem').innerHTML=`<div class="dg-card r-${x.r}${x.has?'':' locked'}"><div class="dg-art"><img src="${esc(asset(x.imageUrl))}" alt=""></div><div><div class="dg-iname">${esc(x.name)}</div><span class="dg-tag">${RAR[x.r].n}</span>${x.has?'':'<span class="dg-lock">🔒 Locked</span>'}<p>${esc(x.legend||x.description||(x.type==='cape'?'A cape for your skin.':'A badge.'))}</p><div class="dg-off">${x.has?'Also owned by':'Owned by'}</div><div class="dg-owners">${others.map(q=>`<button data-owner="${q.id}">${head(q,20)} ${esc(q.displayName||q.gamertag)}</button>`).join('')||'<span>No one else</span>'}</div></div></div>`;
-$('dgItem').querySelectorAll('[data-owner]').forEach(b=>b.onclick=()=>{tab='player';pick.player=Number(b.dataset.owner);draw()})};
-stage.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>{const x=all[Number(b.dataset.item)];select(Number(b.dataset.item));if(x.has&&x.type==='cape')wantCape.set(x.slug)});
-const first=()=>{const a=(side==='capes'?capes:badges);select(all.indexOf(a[0]))};
-stage.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{show(b.dataset.side);if(side!=='about')first()});
-show(side);first();
-const m=model(p);wantCape=m;
-$('dgPose').onchange=e=>{m.pose(e.target.value);if(isEditor()){p.pose=e.target.value;persist()}}}
+const on1=(q,f)=>stage.querySelectorAll(q).forEach(b=>b.onclick=()=>f(b));
+const show=k=>{side=k;stage.querySelectorAll('[data-pane]').forEach(e=>e.hidden=e.dataset.pane!==k);stage.querySelectorAll('[data-side]').forEach(e=>e.classList.toggle('on',e.dataset.side===k))};
+if(!cmp){on1('[data-side]',b=>show(b.dataset.side));show(side)}
+const m=model(other?[p,other]:[p]);wantCape=m;
+on1('[data-item]',b=>{const x=(cmp?compareHTML.items:all)[Number(b.dataset.item)];if(!cmp&&x.has&&x.type==='cape')m.set(x.slug);popup(x,cmp||team?null:p.id)});
+on1('.dg-cmp,[data-change]',()=>{picking=true;draw()});on1('[data-exit]',()=>{picking=false;rival=null;draw()});on1('[data-rival]',b=>{picking=false;rival=Number(b.dataset.rival);draw()});
+if(!cmp)$('dgPose').onchange=e=>{m.pose(e.target.value);if(isEditor()){p.pose=e.target.value;persist()}}}
 
-/* Own small renderer: textured boxes on a 2D canvas, no external library */
-function model(p){cancelAnimationFrame(view.raf);const c=$('dgCanvas'),g=c.getContext('2d');let pose=poseOf(p),yaw=-.35,skin=null,cape=null,pic=null,drag=null;
-const load=(src,f)=>{const i=new Image();i.onload=()=>f(i);i.src=src};
-const shades=i=>[0,.18,.34].map(a=>{const k=document.createElement('canvas');k.width=i.width;k.height=i.height;const x=k.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=`rgba(0,0,0,${a})`;x.fillRect(0,0,k.width,k.height);return k});
-if(p.skinImageUrl)load(asset(p.skinImageUrl),i=>skin={s:shades(i),old:i.height*2===i.width,u:i.width/64});else if(p.profileImageUrl)load(asset(p.profileImageUrl),i=>pic=i);
-const setCape=slug=>{const k=(data.capes||[]).find(x=>x.slug===slug);if(k)load(asset(k.textureUrl||`manus-storage/capes-textures/${slug}.png`),i=>cape={s:shades(i),u:i.width/64})};setCape(p.defaultCapeSlug);
+/* Own renderer: textured boxes in plain WebGL (per-pixel depth), drawn over the 2D platform */
+let GL;
+function glx(){if(GL&&!GL.g.isContextLost())return GL;const c=document.createElement('canvas'),g=c.getContext('webgl',{antialias:true});if(!g)return null;
+const pr=g.createProgram();[[g.VERTEX_SHADER,'attribute vec3 p;attribute vec3 t;varying vec3 v;void main(){v=t;gl_Position=vec4(p,1.);}'],[g.FRAGMENT_SHADER,'precision mediump float;varying vec3 v;uniform sampler2D s;void main(){vec4 c=texture2D(s,v.xy);if(c.a<.1)discard;gl_FragColor=vec4(c.rgb*v.z,c.a);}']].forEach(([k,src])=>{const h=g.createShader(k);g.shaderSource(h,src);g.compileShader(h);g.attachShader(pr,h)});
+g.linkProgram(pr);g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());['p','t'].forEach((n,i)=>{const l=g.getAttribLocation(pr,n);g.enableVertexAttribArray(l);g.vertexAttribPointer(l,3,g.FLOAT,false,24,i*12)});
+g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.enable(g.BLEND);g.blendFuncSeparate(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA,g.ONE,g.ONE_MINUS_SRC_ALPHA);
+return GL={c,g,tex:new WeakMap()}}
+function texture(G,img){const g=G.g;let t=G.tex.get(img);if(t){g.bindTexture(g.TEXTURE_2D,t);return}t=g.createTexture();G.tex.set(img,t);g.bindTexture(g.TEXTURE_2D,t);
+[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER].forEach(k=>g.texParameteri(g.TEXTURE_2D,k,g.NEAREST));[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(k=>g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE));g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,img)}
+function model(list){cancelAnimationFrame(view.raf);const c=$('dgCanvas'),g=c.getContext('2d');let yaw=-.35,drag=null;
+const load=(src,f)=>{const i=new Image();if(!/\/player-profiles\//.test(src))i.crossOrigin='anonymous';i.onload=()=>f(i);i.src=src};
+const actors=list.map(p=>{const a={p,pose:poseOf(p),skin:null,cape:null,pic:null};
+if(p.skinImageUrl)load(asset(p.skinImageUrl),i=>a.skin={img:i,old:i.height*2===i.width});else if(p.profileImageUrl)load(asset(p.profileImageUrl),i=>a.pic=i);
+a.set=slug=>{const k=(data.capes||[]).find(x=>x.slug===slug);if(k)load(asset(k.textureUrl||`manus-storage/capes-textures/${slug}.png`),i=>a.cape={img:i})};a.set(p.defaultCapeSlug||'');return a});
 const rx=(v,a)=>[v[0],v[1]*Math.cos(a)-v[2]*Math.sin(a),v[1]*Math.sin(a)+v[2]*Math.cos(a)],ry=(v,a)=>[v[0]*Math.cos(a)+v[2]*Math.sin(a),v[1],v[2]*Math.cos(a)-v[0]*Math.sin(a)],rz=(v,a)=>[v[0]*Math.cos(a)-v[1]*Math.sin(a),v[0]*Math.sin(a)+v[1]*Math.cos(a),v[2]];
 const about=(v,o,f)=>f(v.map((n,i)=>n-o[i])).map((n,i)=>n+o[i]);
-function boxes(t){const[ra,ro,la,lo,rf,rs,lf,ls,hx,hy,hz,lean,hop,turn,roll]=pose.v.map((n,i)=>i===12?n:n*Math.PI/180),out=[];
+function boxes(A,t){const{p,pose,skin,cape}=A,[ra,ro,la,lo,rf,rs,lf,ls,hx,hy,hz,lean,hop,turn,roll]=pose.v.map((n,i)=>i===12?n:n*Math.PI/180),out=[];
 const up=v=>about(v,[0,12,0],q=>rx(q,lean));
 const add=(tex,size,min,uv,move,over,grow=0)=>{const[w,h,d]=size,[x0,y0,z0]=min.map(n=>n-grow),x1=min[0]+w+grow,y1=min[1]+h+grow,z1=min[2]+d+grow;
 const F=[[[x0,y1,z1],[x1,y1,z1],[x0,y0,z1],d,d,w,h,0],[[x1,y1,z0],[x0,y1,z0],[x1,y0,z0],2*d+w,d,w,h,2],[[x0,y1,z0],[x0,y1,z1],[x0,y0,z0],0,d,d,h,1],[[x1,y1,z1],[x1,y1,z0],[x1,y0,z1],d+w,d,d,h,1],[[x0,y1,z0],[x1,y1,z0],[x0,y1,z1],d,0,w,d,0],[[x0,y0,z1],[x1,y0,z1],[x0,y0,z0],d+w,0,w,d,2]];
-out.push({tex,over,faces:F.map(([a,b,e,u,v,sw,sh,s])=>({pts:[a,b,e].map(q=>move(q)),src:[uv[0]+u,uv[1]+v,sw,sh],s}))})};
-const part=(size,min,uv,ov,move,grow)=>{add(skin,size,min,uv,move);if(ov&&!(skin.old&&ov[1]>16))add(skin,size,min,ov,move,true,grow||.25)};
+out.push({tex,faces:F.map(([a,b,e,u,v,sw,sh,s])=>({pts:[a,b,e].map(q=>move(q)),src:[uv[0]+u,uv[1]+v,sw,sh],s}))})};
+const part=(size,min,uv,ov,move,grow=.25+min[0]*.002)=>{add(skin,size,min,uv,move);if(ov&&!(skin.old&&ov[1]>16))add(skin,size,min,ov,move,true,grow)};
 const aw=p.skinModel==='slim'?3:4,sway=Math.sin(t/700)*.035;
 part([8,8,8],[-4,24,-4],[0,0],[32,0],v=>up(about(v,[0,24,0],q=>ry(rz(rx(q,hx),hz),hy))),.5);
 part([8,12,4],[-4,12,-2],[16,16],[16,32],up);
@@ -573,24 +606,30 @@ const arm=(s,f,o,uv,ov)=>part([aw,12,4],[s<0?-4-aw:4,12,-2],uv,ov,v=>up(about(v,
 arm(-1,ra,ro,[40,16],[40,32]);arm(1,la,lo,skin.old?[40,16]:[32,48],[48,48]);
 const leg=(s,f,o,uv,ov)=>part([4,12,4],[s<0?-4:0,0,-2],uv,ov,v=>about(v,[s*2,12,0],q=>rz(rx(q,-f),s*o)));
 leg(-1,rf,rs,[0,16],[0,32]);leg(1,lf,ls,skin.old?[0,16]:[16,48],[0,48]);
-if(cape)add(cape,[10,16,1],[-5,8,-3],[0,0],v=>up(about(about(v,[0,16,-2.5],q=>ry(q,Math.PI)),[0,24,-2],q=>rx(q,.14+sway))));
+/* cape hangs just outside the jacket layer and swings out of the way of legs */
+const flare=rf>1&&lf>1?1:.14+Math.max(0,-rf,-lf)*.8;
+if(cape)add(cape,[10,16,1],[-5,8,-3.4],[0,0],v=>up(about(about(v,[0,16,-2.9],q=>ry(q,Math.PI)),[0,24,-2.4],q=>rx(q,flare+sway))));
 let low=99;out.forEach(b=>b.faces.forEach(f=>{f.pts=f.pts.map(v=>about(v,[0,16,0],q=>rz(q,roll)));const[a,b2,e]=f.pts;[a,b2,e,b2.map((n,i)=>n+e[i]-a[i])].forEach(v=>low=Math.min(low,v[1]))}));
 return{out,lift:hop-low,turn}}
 function frame(t){if(!c.isConnected||!root.classList.contains('show'))return;view.raf=requestAnimationFrame(frame);
-const W=c.clientWidth,H=c.clientHeight,r=devicePixelRatio||1;if(!W||!H)return;if(c.width!==Math.round(W*r)){c.width=Math.round(W*r)}if(c.height!==Math.round(H*r))c.height=Math.round(H*r);
-g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=true;
+const W=c.clientWidth,H=c.clientHeight,r=devicePixelRatio||1;if(!W||!H)return;const cw=Math.round(W*r),ch=Math.round(H*r);if(c.width!==cw)c.width=cw;if(c.height!==ch)c.height=ch;
+g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);g.imageSmoothingEnabled=true;
 /* scene is measured in platform-art pixels (1536x1024); feet stand at 790,575 */
-const k=Math.min(W/1540,H/1060)*r,ox=c.width/2-768*k,oy=c.height/2-(-80+940)/2*k;if(platform.complete)g.drawImage(platform,ox,oy,1536*k,1024*k);
-const U=13.5*k,fx=ox+790*k,fy=oy+575*k;
-g.fillStyle='#0005';g.beginPath();g.ellipse(fx,fy,9*U,3.6*U,0,0,7);g.fill();
-if(pic){const s=24*U;g.drawImage(pic,fx-s/2,fy-s,s,s)}if(!skin)return;g.imageSmoothingEnabled=false;
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,{out,lift,turn}=boxes(still?0:t),cp=Math.cos(.42),sp=Math.sin(.42);
-const proj=v=>{const[x,y,z]=ry([v[0],v[1]+lift,v[2]],yaw+turn);return[fx+x*U,fy-(y*cp-z*sp)*U,z*cp+y*sp]};
-out.map(b=>{const faces=b.faces.map(f=>({...f,q:f.pts.map(proj)}));return{...b,faces,z:faces.reduce((s,f)=>s+f.q[1][2]+f.q[2][2],0)/12+(b.over?.05:0)}}).sort((a,b)=>a.z-b.z).forEach(b=>b.faces.forEach(f=>{const[a,x,y]=f.q,[u,v,w,h]=f.src.map(n=>n*b.tex.u),m=[(x[0]-a[0])/w,(x[1]-a[1])/w,(y[0]-a[0])/h,(y[1]-a[1])/h];
-if(m[0]*m[3]-m[1]*m[2]<=0)return;g.setTransform(...m,a[0],a[1]);const e=b.over?0:.03;g.drawImage(b.tex.s[f.s],u,v,w,h,-e,-e,w+2*e,h+2*e)}))}
+const k=Math.min(W/1540,H/1060)*r,ox=cw/2-768*k,oy=ch/2-430*k;if(platform.complete&&platform.naturalWidth)g.drawImage(platform,ox,oy,1536*k,1024*k);
+const U=13.5*k,fy=oy+575*k,still=matchMedia('(prefers-reduced-motion:reduce)').matches,cp=Math.cos(.42),sp=Math.sin(.42),G=glx();
+const xs=actors.length>1?[620,960]:[790];
+if(G){if(G.c.width!==cw||G.c.height!==ch){G.c.width=cw;G.c.height=ch}G.g.viewport(0,0,cw,ch);G.g.clear(G.g.COLOR_BUFFER_BIT|G.g.DEPTH_BUFFER_BIT)}
+actors.forEach((A,n)=>{const fx=ox+xs[n]*k;g.fillStyle='#0005';g.beginPath();g.ellipse(fx,fy,9*U,3.6*U,0,0,7);g.fill();
+if(A.pic){const s=20*U;g.drawImage(A.pic,fx-s/2,fy-s,s,s)}if(!A.skin||!G)return;
+const{out,lift,turn}=boxes(A,still?0:t),gl=G.g;
+const proj=v=>{const[x,y,z]=ry([v[0],v[1]+lift,v[2]],yaw+turn);return[(fx+x*U)/cw*2-1,1-(fy-(y*cp-z*sp)*U)/ch*2,-(z*cp+y*sp)/120]};
+out.forEach(b=>{const img=b.tex.img,u1=img.width/64,arr=[];b.faces.forEach(f=>{const[a,x,y]=f.pts.map(proj),d=x.map((q,i)=>q+y[i]-a[i]),[u,v,w,h]=f.src.map(q=>q*u1),sh=1-[0,.18,.34][f.s],tw=img.width,th=img.height;
+const V=[[a,u,v],[x,u+w,v],[y,u,v+h],[y,u,v+h],[x,u+w,v],[d,u+w,v+h]];V.forEach(([q,s,tt])=>arr.push(...q,s/tw,tt/th,sh))});
+texture(G,img);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STREAM_DRAW);gl.drawArrays(gl.TRIANGLES,0,arr.length/6)})});
+if(G)g.drawImage(G.c,0,0)}
 c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointerup=c.onpointercancel=()=>drag=null;
 c.onpointermove=e=>{if(!drag)return;yaw+=(innerHeight>innerWidth?e.clientY-drag[1]:e.clientX-drag[0])/80;drag=[e.clientX,e.clientY]};
-view.raf=requestAnimationFrame(frame);return{set:setCape,pose:id=>pose=poseOf({pose:id})}}
+view.raf=requestAnimationFrame(frame);return{set:actors[0].set,pose:id=>actors[0].pose=poseOf({pose:id})}}
 
 /* Character view editor: poses and rarity. Saved to the draft right away. */
 let chOpen=false;
@@ -609,7 +648,7 @@ const big=stage.querySelector('.dg-big');if(big)big.onclick=()=>{const z=documen
 async function open(){if(!dataReady){alert('Player data is still loading. Try again in a moment.');return}root.classList.add('show');document.body.style.overflow='hidden';fit();draw();
 if(matchMedia('(pointer:coarse)').matches){try{await root.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){/* iPhone etc: fit() rotates the screen instead */}}fit()}
 function close(){disposeSkinViewer();root.classList.remove('show');document.body.style.overflow='';try{screen.orientation.unlock()}catch(e){}if(document.fullscreenElement)document.exitFullscreen()}
-$('dgOpen').onclick=open;addEventListener('resize',()=>{if(root.classList.contains('show'))fit()});addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('show'))close()});
+$('dgOpen').onclick=open;addEventListener('resize',()=>{if(root.classList.contains('show'))fit()});addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('show')){const z=stage.querySelector('.dg-pop');z?z.remove():close()}});
 
 /* Gallery editor (inside editor mode). Every change saves to the draft right away. */
 const baseManage=renderManagement;
