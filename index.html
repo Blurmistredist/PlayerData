@@ -971,27 +971,44 @@ on('[data-file]','onchange',el=>{if(el.files[0]){t.photos[row(el)].image=el.file
 </style>
 <style>
 body.dg-open>:not(#dg):not(.dg-intro):not(script):not(style){visibility:hidden}
-.dg-intro{position:fixed;inset:0;z-index:2147483647;background:#000}.dg-intro video{width:100%;height:100%;object-fit:contain}.dg-intro button{position:absolute;right:14px;bottom:14px;padding:6px 14px;background:#0008;color:#fff;border:2px solid #fff6}
+.dg-intro{position:fixed;inset:0;z-index:2147483647;background:#000}.dg-intro video{width:100%;height:100%;object-fit:contain}#dg .dg-intro button{border:2px solid #fff6!important;background:#000a!important;position:absolute;right:14px;bottom:14px;padding:6px 14px;background:#0008;color:#fff;border:2px solid #fff6}
 .dg-amb{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}.dg-people{isolation:isolate}.dg-amb{z-index:-1}
 .dm-weap{position:absolute;top:4px;left:4px;z-index:8;display:flex;gap:4px}#dg .dm-weap button,#dg .dm-gear,#dg .dm-set button{min-width:34px;height:34px;background:#2a211bdd;border:2px solid #6d665c;color:#fff;font-size:13px;touch-action:none}
 .dm-gear{position:absolute;top:4px;right:4px;z-index:8;padding:0 8px}.dm-set{position:absolute;top:42px;right:4px;z-index:9;width:220px;padding:10px;background:#17110df2;border:3px solid #6d665c;color:#eee;font-size:12px}.dm-set label{display:block;margin-bottom:8px}.dm-set input{width:100%}.dm-look span{top:44px!important}
 </style>
+<style>
+.dg-note{position:absolute;left:0;right:0;bottom:56px;text-align:center;color:#fff;font-size:14px;padding:0 16px}
+.dg-amb{image-rendering:auto}
+#dg .dg-top button.on{background:linear-gradient(transparent 15%,#ff9d1e55)!important;box-shadow:0 3px 10px #ff9d1ecc,inset 0 -10px 14px -6px #ffb13b;text-shadow:0 0 8px #ffd9a0}
+#dg .dg-tabs button.on,#dg .dg-sub button.on,#dg .dg-etabs button.on,#dg .dg-egrid button.on{background:linear-gradient(#35251a 20%,#80501a)!important;box-shadow:0 0 12px #ff9d1eaa,inset 0 -8px 12px -6px #ffb13b}
+#dg .dg-wheel .dg-who.on{box-shadow:0 0 0 2px #fff,0 0 14px #ffd58a}
+</style>
 <script>
-const audioCfg=()=>data.audio||{},SND=new Map();
-function sfx(k){const u=(audioCfg().sfx||{})[k];if(!u)return;let a=SND.get(u);if(!a){a=new Audio(u);a.preload='auto';SND.set(u,a)}const c=a.paused?a:a.cloneNode();c.currentTime=0;c.play().catch(()=>{})}
+const audioCfg=()=>data.audio||{},AC=new(window.AudioContext||window.webkitAudioContext)(),SND=new Map();
+function loadSnd(u){let e=SND.get(u);if(!e){e={};SND.set(u,e);e.ready=fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(b=>{const d=b.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.02)i++;e.off=i<d.length?i/b.sampleRate:0;e.buf=b}).catch(()=>SND.delete(u))}return e}
+function preloadSnd(){Object.values(audioCfg().sfx||{}).forEach(u=>u&&loadSnd(u))}
+function playSnd(e){const n=AC.createBufferSource();n.buffer=e.buf;n.connect(AC.destination);n.start(0,e.off)}
+function sfx(k){const u=(audioCfg().sfx||{})[k];if(!u)return;if(AC.state!=='running')AC.resume();const e=loadSnd(u),t=performance.now();if(e.buf)playSnd(e);else e.ready.then(()=>{if(e.buf&&performance.now()-t<150)playSnd(e)})}
+addEventListener('pointerdown',()=>{if(AC.state!=='running')AC.resume();preloadSnd()},true);
 let bgm=null,bgmSrc='';
 function fade(a,to,done){clearInterval(a.f);const from=a.volume,t0=performance.now();a.f=setInterval(()=>{const q=Math.min(1,(performance.now()-t0)/1000);a.volume=from+(to-from)*q;if(q===1){clearInterval(a.f);if(done)done()}},40)}
 function music(src){if(src===bgmSrc)return;bgmSrc=src;if(bgm){const o=bgm;fade(o,0,()=>o.pause())}bgm=null;if(!src)return;if(typeof audioPlayer!=='undefined'&&audioPlayer)audioPlayer.pause();bgm=new Audio(src);bgm.loop=true;bgm.volume=0;bgm.play().catch(()=>{bgmSrc=''});fade(bgm,.7)}
 let introOn=false;
 let dgAt=['player'];
 function dgMusic(at){if(at)dgAt=at;if(introOn)return;const[tab,galOpen,galTab]=dgAt,m=audioCfg().music||{};music(tab==='game'?'':tab==='gallery'&&galOpen?((data.gallery[galTab]||{}).music||''):m[tab]||'')}
-const introVid=Object.assign(document.createElement('video'),{src:'intro.mp4',preload:'auto',playsInline:true});
-let introBox=null;
+fetch('intro.mp4').catch(()=>{});
+let introBox=null,introVid=null;
 function dgIntroEnd(){if(!introOn)return;introOn=false;introVid.pause();introBox.remove();if(document.body.classList.contains('dg-open'))dgMusic()}
-function dgIntro(){if(introVid.error)return;introOn=true;introBox=document.createElement('div');introBox.className='dg-intro';const skip=Object.assign(document.createElement('button'),{textContent:'Skip',type:'button',onclick:dgIntroEnd});introBox.append(introVid,skip);document.body.append(introBox);introVid.currentTime=0;introVid.muted=false;introVid.onended=introVid.onerror=dgIntroEnd;introVid.play().catch(()=>{introVid.muted=true;introVid.play().catch(dgIntroEnd)})}
-function ambience(box){const c=document.createElement('canvas');c.className='dg-amb';c.width=200;c.height=100;box.prepend(c);const g=c.getContext('2d'),col=data.ambience||'#1d5f8a',base=document.createElement('canvas');base.width=200;base.height=100;const b=base.getContext('2d');b.fillStyle=col;b.fillRect(0,0,200,100);
-for(let y=0;y<100;y+=4)for(let x=0;x<200;x+=4){const n=Math.abs(Math.sin(x*12.9+y*78.2)*43758)%1;b.fillStyle=`rgba(0,0,0,${.25+n*.18+y*.0025})`;b.fillRect(x,y,4,4)}
-let last=0;const tick=now=>{if(!c.isConnected)return;requestAnimationFrame(tick);if(now-last<50)return;last=now;const t=Date.now()/1000;g.drawImage(base,0,0);for(let i=0;i<45;i++){const q=(t*(.05+(i%7)*.012)+i*.618)%1;g.globalAlpha=(1-q)*.8;g.fillStyle=i%3?col:'#fff';g.fillRect(Math.round((i*47.3+Math.sin(t+i)*3)%200),Math.round(100-q*100),1+i%2,1+i%2)}g.globalAlpha=1};tick(100)}
+function dgIntro(){preloadSnd();introOn=true;const v=introVid=Object.assign(document.createElement('video'),{src:'intro.mp4',preload:'auto',playsInline:true});
+const el=(tag,text,cls,fn)=>Object.assign(document.createElement(tag),{textContent:text,className:cls||'',onclick:fn||null});
+const box=introBox=el('div','','dg-intro'),note=el('p','','dg-note');box.append(v,note,el('button','Skip','',dgIntroEnd));document.getElementById('dg').append(box);
+v.onended=dgIntroEnd;v.onerror=()=>{note.textContent='intro.mp4 could not load. Check that it is next to index.html. (error '+(v.error&&v.error.code)+')'};
+v.play().catch(()=>{v.muted=true;v.play().catch(()=>{if(!v.error){note.textContent='Tap the screen to play the intro';box.onclick=()=>{note.textContent='';v.muted=false;v.play()}}})})}
+function ambience(box){const c=document.createElement('canvas'),W=480,H=240;c.className='dg-amb';c.width=W;c.height=H;box.prepend(c);const g=c.getContext('2d'),col=data.ambience||'#1d5f7a',base=document.createElement('canvas');base.width=W;base.height=H;const b=base.getContext('2d');
+b.fillStyle=col;b.fillRect(0,0,W,H);for(let y=0;y<H;y+=16)for(let x=0;x<W;x+=16){const n=Math.abs(Math.sin(x*12.9+y*78.2)*43758)%1;b.fillStyle=n>.5?`rgba(150,220,255,${(n-.5)*.09})`:`rgba(0,0,0,${n*.14})`;b.fillRect(x,y,16,16)}
+const glow=b.createRadialGradient(W*.42,0,10,W*.42,0,W*.55);glow.addColorStop(0,'#ffffff22');glow.addColorStop(1,'#fff0');b.fillStyle=glow;b.fillRect(0,0,W,H);
+for(const[x0,y0,x1,y1]of[[0,H*.2,0,H],[W*.45,0,W,0]]){const d=b.createLinearGradient(x0,y0,x1,y1);d.addColorStop(0,'#0000');d.addColorStop(.6,'#02070b99');d.addColorStop(1,'#020508f2');b.fillStyle=d;b.fillRect(0,0,W,H)}
+let last=0;const tick=now=>{if(!c.isConnected)return;requestAnimationFrame(tick);if(now-last<50)return;last=now;const t=Date.now()/1000;g.drawImage(base,0,0);g.fillStyle='#bfe9ff';for(let i=0;i<28;i++){const q=(t*(.03+(i%7)*.007)+i*.618)%1;g.globalAlpha=(1-q)*.35;g.fillRect(Math.round((i*97.3+Math.sin(t*.6+i)*5)%W),Math.round(H-q*H*.8),2+i%2,2+i%2)}g.globalAlpha=1};tick(100)}
 document.addEventListener('click',e=>{const b=e.target.closest('button,.btn');if(!b||b.matches('[data-item],.dg-cmp,.dg-who'))return;sfx(b.querySelector('.dg-crystal')||b.matches('.dg-crystal')?'crystal':'click')},true);
 const manageBeforeAudio=renderManagement;
 renderManagement=function(){manageBeforeAudio();const c=document.createElement('details');c.className='management-section';c.open=!!window.auOpen;c.ontoggle=()=>window.auOpen=c.open;
