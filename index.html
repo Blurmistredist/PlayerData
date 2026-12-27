@@ -1037,13 +1037,14 @@ function music(src){if(src===bgmSrc)return;bgmSrc=src;if(bgm){const o=bgm;fade(o
 let introOn=false;
 let dgAt=['player'];
 function dgMusic(at){if(at)dgAt=at;if(introOn)return;const[tab,galOpen,galTab]=dgAt,m=audioCfg().music||{};music(tab==='game'?'':tab==='gallery'&&galOpen?((data.gallery[galTab]||{}).music||''):m[tab]||'')}
-fetch('intro.mp4').catch(()=>{});
+const introFile=matchMedia('(pointer:coarse)').matches?'intro-mobile.mp4':'intro.mp4';
+fetch(introFile).catch(()=>{});
 let introBox=null,introVid=null;
 function dgIntroEnd(){if(!introOn)return;introOn=false;introVid.pause();const gone=introBox;gone.classList.add('out');setTimeout(()=>gone.remove(),1100);if(document.body.classList.contains('dg-open'))dgMusic()}
-function dgIntro(){preloadSnd();introOn=true;const v=introVid=Object.assign(document.createElement('video'),{src:'intro.mp4',preload:'auto',playsInline:true});
+function dgIntro(){preloadSnd();introOn=true;const v=introVid=Object.assign(document.createElement('video'),{src:introFile,preload:'auto',playsInline:true});
 const el=(tag,text,cls,fn)=>Object.assign(document.createElement(tag),{textContent:text,className:cls||'',onclick:fn||null});
 const box=introBox=el('div','','dg-intro'),note=el('p','','dg-note');box.append(v,note,el('button','Skip','',dgIntroEnd));document.getElementById('dg').append(box);
-v.onended=dgIntroEnd;v.onerror=()=>{note.textContent='intro.mp4 could not load. Check that it is next to index.html. (error '+(v.error&&v.error.code)+')'};
+v.onended=dgIntroEnd;v.onerror=()=>{note.textContent=introFile+' could not load. Check that it is next to index.html. (error '+(v.error&&v.error.code)+')'};
 v.play().catch(()=>{v.muted=true;v.play().catch(()=>{if(!v.error){note.textContent='Tap the screen to play the intro';box.onclick=()=>{note.textContent='';v.muted=false;v.play()}}})})}
 function ambience(box){const c=document.createElement('canvas'),W=480,H=240;c.className='dg-amb';c.width=W;c.height=H;box.prepend(c);const g=c.getContext('2d'),col=data.ambience||'#1d5f7a',base=document.createElement('canvas');base.width=W;base.height=H;const b=base.getContext('2d');
 b.fillStyle=col;b.fillRect(0,0,W,H);for(let y=0;y<H;y+=16)for(let x=0;x<W;x+=16){const n=Math.abs(Math.sin(x*12.9+y*78.2)*43758)%1;b.fillStyle=n>.5?`rgba(150,220,255,${(n-.5)*.09})`:`rgba(0,0,0,${n*.14})`;b.fillRect(x,y,16,16)}
