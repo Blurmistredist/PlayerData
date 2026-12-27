@@ -81,7 +81,8 @@
       "borderColor": "#3d6078",
       "bannerFocusX": 50,
       "bannerFocusY": 50,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "pose": "victory"
     },
     {
       "id": 60001,
@@ -494,7 +495,8 @@
       "borderColor": "#3d6078",
       "bannerFocusX": 50,
       "bannerFocusY": 74.6,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "pose": "airplane"
     },
     {
       "id": 150001,
@@ -647,7 +649,8 @@
       "borderColor": "#3d6078",
       "bannerFocusX": 50,
       "bannerFocusY": 50,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "pose": "point"
     },
     {
       "id": 180001,
@@ -907,7 +910,8 @@
       "borderColor": "#3d6078",
       "bannerFocusX": 50,
       "bannerFocusY": 50,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "pose": "t-pose"
     },
     {
       "id": 240001,
@@ -1223,7 +1227,8 @@
       "borderColor": "#3d6078",
       "bannerFocusX": 50,
       "bannerFocusY": 50,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "pose": "e-sprint"
     },
     {
       "id": 330001,
@@ -1493,7 +1498,8 @@
       "borderColor": "#3d6078",
       "nameGradient": false,
       "nameplateGradient": false,
-      "profileGradient": false
+      "profileGradient": false,
+      "pose": "e-sleepy"
     },
     {
       "id": 420002,
@@ -2810,7 +2816,8 @@
           "updatedBy": "password-gated-owner",
           "category": "Progression",
           "systemKey": null,
-          "featureKey": "none"
+          "featureKey": "none",
+          "rarity": "rare"
         },
         {
           "id": 6,
@@ -2824,7 +2831,18 @@
           "updatedBy": "password-gated-owner",
           "category": "Progression",
           "systemKey": null,
-          "featureKey": "none"
+          "featureKey": "none",
+          "rarity": "epic"
+        },
+        {
+          "id": 30004,
+          "slug": "boss-killer",
+          "name": "Boss Killer!",
+          "legend": "At least kill one boss yourself and without a team",
+          "imageUrl": "./manus-storage/badges-icon/Critical_Hit (1).png",
+          "category": "Combat",
+          "sortOrder": 960,
+          "rarity": "common"
         },
         {
           "id": 30009,
@@ -2833,7 +2851,8 @@
           "legend": "Participate in Season 1 of Brez Smp Reawakening! ",
           "imageUrl": "./manus-storage/badges-icon/Ricochet.png",
           "category": "Seasons",
-          "sortOrder": 1010
+          "sortOrder": 1010,
+          "rarity": "unique"
         },
         {
           "id": 30010,
@@ -2842,7 +2861,8 @@
           "legend": "Participate in Season 2 of Brez Smp Reawakening! ",
           "imageUrl": "./manus-storage/badges-icon/Deflect.png",
           "category": "Seasons",
-          "sortOrder": 1020
+          "sortOrder": 1020,
+          "rarity": "unique"
         }
       ],
       "capes": [
@@ -2855,7 +2875,8 @@
           "createdAt": "2026-09-15T13:10:09.000Z",
           "updatedAt": "2026-09-18T18:41:07.000Z",
           "updatedBy": "password-gated-owner",
-          "textureUrl": "manus-storage/capes-textures/builder.png"
+          "textureUrl": "manus-storage/capes-textures/builder.png",
+          "rarity": "rare"
         },
         {
           "id": 5,
@@ -2866,7 +2887,8 @@
           "createdAt": "2026-09-15T13:10:09.000Z",
           "updatedAt": "2026-09-18T18:41:41.000Z",
           "updatedBy": "password-gated-owner",
-          "textureUrl": "manus-storage/capes-textures/copper.png"
+          "textureUrl": "manus-storage/capes-textures/copper.png",
+          "rarity": "uncommon"
         },
         {
           "id": 6,
@@ -2877,7 +2899,8 @@
           "createdAt": "2026-09-15T13:10:09.000Z",
           "updatedAt": "2026-09-18T18:41:36.000Z",
           "updatedBy": "password-gated-owner",
-          "textureUrl": "manus-storage/capes-textures/pan.png"
+          "textureUrl": "manus-storage/capes-textures/pan.png",
+          "rarity": "common"
         },
         {
           "id": 8,
@@ -2888,7 +2911,8 @@
           "createdAt": "2026-09-15T13:10:09.000Z",
           "updatedAt": "2026-09-18T18:41:59.000Z",
           "updatedBy": "password-gated-owner",
-          "textureUrl": "manus-storage/capes-textures/common.png"
+          "textureUrl": "manus-storage/capes-textures/common.png",
+          "rarity": "common"
         },
         {
           "id": 120001,
@@ -2899,7 +2923,8 @@
           "createdAt": "2026-11-20T00:10:31.000Z",
           "updatedAt": "2026-11-20T00:10:31.000Z",
           "updatedBy": "password-gated-owner",
-          "textureUrl": "manus-storage/capes-textures/snow-golem-cape.png"
+          "textureUrl": "manus-storage/capes-textures/snow-golem-cape.png",
+          "rarity": "epic"
         }
       ],
       "links": [],
@@ -2925,7 +2950,8 @@
       "borderColor": "#3d6078",
       "bannerFocusX": 50,
       "bannerFocusY": 50,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "pose": "t-pose"
     },
     {
       "id": 450015,
@@ -3511,7 +3537,7 @@
       "nameplateVariant": "",
       "avatarDecoration": "",
       "profileEffect": "",
-      "bio": "And I build stuff in code! To break things that is!\nIn Jupiter moon\nI love HTML and CSS and ignoring PHP!",
+      "bio": "And I build stuff in code! To break things that is!\nIn Jupiter moon\nI love HTML and CSS and ignoring PHP!\n\n(NOTE/DISCLAIMER!)\n\nDue to looking awesome, this player’s skin is unfortunately flat as paper to nerf it’s beauty, this happens by erasing pixels when creating a custom skin, now you understand why this horrible “THING” is currently on your screen!",
       "skinImageUrl": "./manus-storage/player-skins/1c40f53475afccf8fb8d57edf8923233107ef401.png",
       "skinModel": "normal",
       "clockOffsetHours": 0,
@@ -3526,7 +3552,8 @@
           "createdAt": "2026-09-15T13:10:09.000Z",
           "updatedAt": "2026-09-18T18:41:36.000Z",
           "updatedBy": "password-gated-owner",
-          "textureUrl": "manus-storage/capes-textures/pan.png"
+          "textureUrl": "manus-storage/capes-textures/pan.png",
+          "rarity": "common"
         },
         {
           "id": 8,
@@ -3537,7 +3564,8 @@
           "createdAt": "2026-09-15T13:10:09.000Z",
           "updatedAt": "2026-09-18T18:41:59.000Z",
           "updatedBy": "password-gated-owner",
-          "textureUrl": "manus-storage/capes-textures/common.png"
+          "textureUrl": "manus-storage/capes-textures/common.png",
+          "rarity": "common"
         },
         {
           "id": 11,
@@ -3548,7 +3576,8 @@
           "createdAt": "2026-09-15T13:10:09.000Z",
           "updatedAt": "2026-09-18T18:42:10.000Z",
           "updatedBy": "password-gated-owner",
-          "textureUrl": "manus-storage/capes-textures/menace.png"
+          "textureUrl": "manus-storage/capes-textures/menace.png",
+          "rarity": "uncommon"
         },
         {
           "id": 90001,
@@ -3559,7 +3588,8 @@
           "createdAt": "2026-09-29T05:47:22.000Z",
           "updatedAt": "2026-09-29T05:47:22.000Z",
           "updatedBy": "password-gated-owner",
-          "textureUrl": "manus-storage/capes-textures/aurora-cape.png"
+          "textureUrl": "manus-storage/capes-textures/aurora-cape.png",
+          "rarity": "uncommon"
         }
       ],
       "links": [
@@ -3589,7 +3619,11 @@
       "nameGradient": false,
       "nameplateGradient": false,
       "profileGradient": false,
-      "defaultCapeSlug": ""
+      "defaultCapeSlug": "",
+      "bannerFocusX": 50,
+      "bannerFocusY": 50,
+      "bannerZoom": 1,
+      "pose": "shrug"
     }
   ],
   "team": [
@@ -3695,7 +3729,8 @@
       "profileGradientDirection": "180deg",
       "bannerFocusX": 51.2,
       "bannerFocusY": 50,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "crystalColor": "#00ff00"
     },
     {
       "id": 2,
@@ -3810,7 +3845,8 @@
       ],
       "bannerFocusX": 50,
       "bannerFocusY": 50,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "crystalColor": "#ff9100"
     },
     {
       "id": 3,
@@ -3871,7 +3907,8 @@
       "profileGradientDirection": "135deg",
       "bannerFocusX": 50,
       "bannerFocusY": 50,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "crystalColor": "#4e0078"
     },
     {
       "id": 4,
@@ -3916,7 +3953,8 @@
       "links": [],
       "bannerFocusX": 50,
       "bannerFocusY": 36.9,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "crystalColor": "#828282"
     },
     {
       "id": 5,
@@ -3968,7 +4006,8 @@
       ],
       "bannerFocusX": 50,
       "bannerFocusY": 50,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "crystalColor": "#ffffff"
     },
     {
       "id": 6,
@@ -4083,7 +4122,8 @@
       ],
       "bannerFocusX": 50,
       "bannerFocusY": 50,
-      "bannerZoom": 1.07
+      "bannerZoom": 1.07,
+      "crystalColor": "#0048ff"
     }
   ],
   "badges": [
@@ -4099,7 +4139,8 @@
       "updatedBy": "password-gated-owner",
       "category": "Progression",
       "systemKey": null,
-      "featureKey": "none"
+      "featureKey": "none",
+      "rarity": "rare"
     },
     {
       "id": 6,
@@ -4113,7 +4154,8 @@
       "updatedBy": "password-gated-owner",
       "category": "Progression",
       "systemKey": null,
-      "featureKey": "none"
+      "featureKey": "none",
+      "rarity": "epic"
     },
     {
       "id": 7,
@@ -4127,7 +4169,8 @@
       "updatedBy": "password-gated-owner",
       "category": "Building",
       "systemKey": null,
-      "featureKey": "none"
+      "featureKey": "none",
+      "rarity": "rare"
     },
     {
       "id": 30004,
@@ -4136,7 +4179,8 @@
       "legend": "At least kill one boss yourself and without a team",
       "imageUrl": "./manus-storage/badges-icon/Critical_Hit (1).png",
       "category": "Combat",
-      "sortOrder": 960
+      "sortOrder": 960,
+      "rarity": "common"
     },
     {
       "id": 30005,
@@ -4145,7 +4189,8 @@
       "legend": "Get a full set of Steel Armor, made in a cave, with a box of scraps",
       "imageUrl": "./manus-storage/badges-icon/Protection.png",
       "category": "Progression",
-      "sortOrder": 970
+      "sortOrder": 970,
+      "rarity": "common"
     },
     {
       "id": 30006,
@@ -4154,7 +4199,8 @@
       "legend": "Get 'Return To Sender' Achievement\n(Video proof) ",
       "imageUrl": "./manus-storage/badges-icon/Punch.png",
       "category": "Combat",
-      "sortOrder": 980
+      "sortOrder": 980,
+      "rarity": "rare"
     },
     {
       "id": 30007,
@@ -4163,7 +4209,8 @@
       "legend": "Keep a hostile mob as a pet in your base",
       "imageUrl": "./manus-storage/badges-icon/Beast_Boss.png",
       "category": "Progression",
-      "sortOrder": 990
+      "sortOrder": 990,
+      "rarity": "rare"
     },
     {
       "id": 30008,
@@ -4172,7 +4219,8 @@
       "legend": "Awarded to the players who have made something that benefits other players in the realm",
       "imageUrl": "./manus-storage/badges-icon/Emerald_Shield (1).png",
       "category": "Building",
-      "sortOrder": 1000
+      "sortOrder": 1000,
+      "rarity": "rare"
     },
     {
       "id": 30009,
@@ -4181,7 +4229,8 @@
       "legend": "Participate in Season 1 of Brez Smp Reawakening! ",
       "imageUrl": "./manus-storage/badges-icon/Ricochet.png",
       "category": "Seasons",
-      "sortOrder": 1010
+      "sortOrder": 1010,
+      "rarity": "unique"
     },
     {
       "id": 30010,
@@ -4190,7 +4239,8 @@
       "legend": "Participate in Season 2 of Brez Smp Reawakening! ",
       "imageUrl": "./manus-storage/badges-icon/Deflect.png",
       "category": "Seasons",
-      "sortOrder": 1020
+      "sortOrder": 1020,
+      "rarity": "unique"
     }
   ],
   "generatedAt": "2026-11-21T17:13:52.777Z",
@@ -4204,7 +4254,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:41:17.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/mojang-studios.png"
+      "textureUrl": "manus-storage/capes-textures/mojang-studios.png",
+      "rarity": "unique"
     },
     {
       "id": 2,
@@ -4215,7 +4266,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:41:07.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/builder.png"
+      "textureUrl": "manus-storage/capes-textures/builder.png",
+      "rarity": "rare"
     },
     {
       "id": 3,
@@ -4226,7 +4278,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:41:12.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/crafter.png"
+      "textureUrl": "manus-storage/capes-textures/crafter.png",
+      "rarity": "legendary"
     },
     {
       "id": 4,
@@ -4237,7 +4290,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:41:25.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/zombie-horse.png"
+      "textureUrl": "manus-storage/capes-textures/zombie-horse.png",
+      "rarity": "rare"
     },
     {
       "id": 5,
@@ -4248,7 +4302,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:41:41.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/copper.png"
+      "textureUrl": "manus-storage/capes-textures/copper.png",
+      "rarity": "uncommon"
     },
     {
       "id": 6,
@@ -4259,7 +4314,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:41:36.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/pan.png"
+      "textureUrl": "manus-storage/capes-textures/pan.png",
+      "rarity": "common"
     },
     {
       "id": 7,
@@ -4270,7 +4326,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:41:44.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/founders.png"
+      "textureUrl": "manus-storage/capes-textures/founders.png",
+      "rarity": "rare"
     },
     {
       "id": 8,
@@ -4281,7 +4338,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:41:59.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/common.png"
+      "textureUrl": "manus-storage/capes-textures/common.png",
+      "rarity": "common"
     },
     {
       "id": 9,
@@ -4292,7 +4350,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:41:49.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/yearn.png"
+      "textureUrl": "manus-storage/capes-textures/yearn.png",
+      "rarity": "rare"
     },
     {
       "id": 10,
@@ -4303,7 +4362,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:42:03.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/home.png"
+      "textureUrl": "manus-storage/capes-textures/home.png",
+      "rarity": "uncommon"
     },
     {
       "id": 11,
@@ -4314,7 +4374,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:42:10.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/menace.png"
+      "textureUrl": "manus-storage/capes-textures/menace.png",
+      "rarity": "uncommon"
     },
     {
       "id": 12,
@@ -4325,7 +4386,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:42:17.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/mojang-office.png"
+      "textureUrl": "manus-storage/capes-textures/mojang-office.png",
+      "rarity": "rare"
     },
     {
       "id": 13,
@@ -4336,7 +4398,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:42:25.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/minecraft-experience.png"
+      "textureUrl": "manus-storage/capes-textures/minecraft-experience.png",
+      "rarity": "legendary"
     },
     {
       "id": 14,
@@ -4347,7 +4410,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:42:37.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/minecraft-championship.png"
+      "textureUrl": "manus-storage/capes-textures/minecraft-championship.png",
+      "rarity": "rare"
     },
     {
       "id": 15,
@@ -4358,7 +4422,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:42:30.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/tiktok.png"
+      "textureUrl": "manus-storage/capes-textures/tiktok.png",
+      "rarity": "uncommon"
     },
     {
       "id": 16,
@@ -4369,7 +4434,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:42:46.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/twitch.png"
+      "textureUrl": "manus-storage/capes-textures/twitch.png",
+      "rarity": "uncommon"
     },
     {
       "id": 17,
@@ -4380,7 +4446,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:43:10.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/anniversary-15.png"
+      "textureUrl": "manus-storage/capes-textures/anniversary-15.png",
+      "rarity": "common"
     },
     {
       "id": 18,
@@ -4391,7 +4458,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:42:51.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/cherry.png"
+      "textureUrl": "manus-storage/capes-textures/cherry.png",
+      "rarity": "uncommon"
     },
     {
       "id": 19,
@@ -4402,7 +4470,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:43:14.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/vanilla.png"
+      "textureUrl": "manus-storage/capes-textures/vanilla.png",
+      "rarity": "uncommon"
     },
     {
       "id": 20,
@@ -4413,7 +4482,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:42:57.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/migrator.png"
+      "textureUrl": "manus-storage/capes-textures/migrator.png",
+      "rarity": "common"
     },
     {
       "id": 21,
@@ -4424,7 +4494,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:44:56.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/cape-1000638129.png"
+      "textureUrl": "manus-storage/capes-textures/cape-1000638129.png",
+      "rarity": "mythical"
     },
     {
       "id": 23,
@@ -4435,7 +4506,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:46:33.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/cape-1000638131.png"
+      "textureUrl": "manus-storage/capes-textures/cape-1000638131.png",
+      "rarity": "mythical"
     },
     {
       "id": 24,
@@ -4446,7 +4518,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:46:31.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/cape-1000638128.png"
+      "textureUrl": "manus-storage/capes-textures/cape-1000638128.png",
+      "rarity": "mythical"
     },
     {
       "id": 25,
@@ -4457,7 +4530,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:46:27.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/cape-1000638126.png"
+      "textureUrl": "manus-storage/capes-textures/cape-1000638126.png",
+      "rarity": "mythical"
     },
     {
       "id": 26,
@@ -4468,7 +4542,8 @@
       "createdAt": "2026-09-15T13:10:09.000Z",
       "updatedAt": "2026-09-18T18:46:28.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/cape-1000638127.png"
+      "textureUrl": "manus-storage/capes-textures/cape-1000638127.png",
+      "rarity": "mythical"
     },
     {
       "id": 30001,
@@ -4479,7 +4554,8 @@
       "createdAt": "2026-09-18T18:47:40.000Z",
       "updatedAt": "2026-09-18T18:47:40.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/moonlight-trail-cape.png"
+      "textureUrl": "manus-storage/capes-textures/moonlight-trail-cape.png",
+      "rarity": "legendary"
     },
     {
       "id": 30002,
@@ -4490,7 +4566,8 @@
       "createdAt": "2026-09-18T18:47:55.000Z",
       "updatedAt": "2026-09-18T18:47:55.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/twisted-cape.png"
+      "textureUrl": "manus-storage/capes-textures/twisted-cape.png",
+      "rarity": "epic"
     },
     {
       "id": 30003,
@@ -4501,7 +4578,8 @@
       "createdAt": "2026-09-18T18:48:03.000Z",
       "updatedAt": "2026-09-22T09:20:58.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/hero-cape.png"
+      "textureUrl": "manus-storage/capes-textures/hero-cape.png",
+      "rarity": "epic"
     },
     {
       "id": 60001,
@@ -4512,7 +4590,8 @@
       "createdAt": "2026-09-18T18:50:46.000Z",
       "updatedAt": "2026-09-18T18:50:46.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/realms-mapmaker-cape.png"
+      "textureUrl": "manus-storage/capes-textures/realms-mapmaker-cape.png",
+      "rarity": "mythical"
     },
     {
       "id": 60002,
@@ -4523,7 +4602,8 @@
       "createdAt": "2026-09-18T18:51:14.000Z",
       "updatedAt": "2026-09-18T18:51:14.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/progress-pride-cape.png"
+      "textureUrl": "manus-storage/capes-textures/progress-pride-cape.png",
+      "rarity": "legendary"
     },
     {
       "id": 60003,
@@ -4534,7 +4614,8 @@
       "createdAt": "2026-09-18T18:51:38.000Z",
       "updatedAt": "2026-09-18T18:51:38.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/moderator-cape.png"
+      "textureUrl": "manus-storage/capes-textures/moderator-cape.png",
+      "rarity": "unique"
     },
     {
       "id": 60004,
@@ -4545,7 +4626,8 @@
       "createdAt": "2026-09-18T18:51:58.000Z",
       "updatedAt": "2026-09-18T18:51:58.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/corrupted-creeper-cape.png"
+      "textureUrl": "manus-storage/capes-textures/corrupted-creeper-cape.png",
+      "rarity": "epic"
     },
     {
       "id": 60005,
@@ -4556,7 +4638,8 @@
       "createdAt": "2026-09-18T18:52:10.000Z",
       "updatedAt": "2026-09-18T18:52:10.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/special-cape.png"
+      "textureUrl": "manus-storage/capes-textures/special-cape.png",
+      "rarity": "unique"
     },
     {
       "id": 90001,
@@ -4567,7 +4650,8 @@
       "createdAt": "2026-09-29T05:47:22.000Z",
       "updatedAt": "2026-09-29T05:47:22.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/aurora-cape.png"
+      "textureUrl": "manus-storage/capes-textures/aurora-cape.png",
+      "rarity": "uncommon"
     },
     {
       "id": 120001,
@@ -4578,7 +4662,8 @@
       "createdAt": "2026-11-20T00:10:31.000Z",
       "updatedAt": "2026-11-20T00:10:31.000Z",
       "updatedBy": "password-gated-owner",
-      "textureUrl": "manus-storage/capes-textures/snow-golem-cape.png"
+      "textureUrl": "manus-storage/capes-textures/snow-golem-cape.png",
+      "rarity": "epic"
     },
     {
       "id": 1797935305278,
@@ -4586,7 +4671,8 @@
       "name": "Pounce Cape",
       "imageUrl": "./manus-storage/player-capes/Pounce.png",
       "textureUrl": "manus-storage/capes-textures/pounce_cape.png",
-      "sortOrder": 1010
+      "sortOrder": 1010,
+      "rarity": "rare"
     },
     {
       "id": 1797935309353,
@@ -4594,7 +4680,8 @@
       "name": "Winter Wings Cape",
       "imageUrl": "./manus-storage/player-capes/Winter.png",
       "textureUrl": "manus-storage/capes-textures/winter_wings_cape.png",
-      "sortOrder": 1020
+      "sortOrder": 1020,
+      "rarity": "rare"
     },
     {
       "id": 1797935314855,
@@ -4602,7 +4689,8 @@
       "name": "Cold Shoulder Cape",
       "imageUrl": "./manus-storage/player-capes/Cold_Shoulder.png",
       "textureUrl": "manus-storage/capes-textures/cold_shoulder_cape.png",
-      "sortOrder": 1030
+      "sortOrder": 1030,
+      "rarity": "rare"
     },
     {
       "id": 1798073616593,
@@ -4610,7 +4698,8 @@
       "name": "Avalanche Cape",
       "imageUrl": "./manus-storage/player-capes/avalanche.png",
       "textureUrl": "manus-storage/capes-textures/avalanche_cape.png",
-      "sortOrder": 1040
+      "sortOrder": 1040,
+      "rarity": "epic"
     }
   ],
   "siteSettings": {
@@ -4655,7 +4744,66 @@
       "fadeOn": true,
       "fadeSides": "both",
       "fadeSize": 20
+    },
+    "fx": {
+      "speed": 1,
+      "dir": "back",
+      "style": "smooth",
+      "shade": true,
+      "cycle": true,
+      "secs": 120,
+      "nature": true
     }
   },
-  "highlights": []
+  "highlights": [],
+  "gallery": [
+    {
+      "id": 1,
+      "name": "Season 1",
+      "icon": "📷",
+      "photos": []
+    },
+    {
+      "id": 2,
+      "name": "Season 2",
+      "icon": "📷",
+      "photos": []
+    },
+    {
+      "id": 3,
+      "name": "Season 3",
+      "icon": "manus-storage/title/season3.png",
+      "photos": [
+        {
+          "image": "manus-storage/title/season3.png",
+          "title": "Mmm title",
+          "description": "Bleugh bah bewuh",
+          "author": "p:90001"
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "sfx": {
+      "click": "manus-storage/Sound/click.mp3",
+      "swoosh": "manus-storage/Sound/cloud_transition.mp3",
+      "compare": "manus-storage/Sound/compare.mp3",
+      "crystal": "manus-storage/Sound/end_crystal.mp3",
+      "end": "manus-storage/Sound/end_transition.ogg",
+      "scroll": "manus-storage/Sound/wheel.ogg",
+      "rank_common": "manus-storage/Sound/precipice_1_common.wav",
+      "rank_uncommon": "manus-storage/Sound/precipice_2_uncommon.wav",
+      "rank_rare": "manus-storage/Sound/precipice_3_rare.wav",
+      "rank_epic": "manus-storage/Sound/precipice_4_epic.wav",
+      "rank_legendary": "manus-storage/Sound/precipice_5_legendary.wav",
+      "rank_mythical": "manus-storage/Sound/precipice_6_mythic.wav",
+      "rank_unique": "manus-storage/Sound/precipice_7_unique.wav"
+    },
+    "music": {
+      "player": "manus-storage/Sound/Music/Dalarna - Minecraft Dungeons OST [axyJHGhINHs].mp3",
+      "gallery": "manus-storage/Sound/Music/Emile van Krieken - Welcome to Paradise (Aether 1) [Q7SFoikq49w].mp3",
+      "team": "manus-storage/Sound/Music/Endless Islands - Cheryltje (C418 Inspired End Music).mp3",
+      "map": "manus-storage/Sound/Music/Wanderlust - Minecraft Dungeons OST [q0VUs-3RrHc].mp3"
+    }
+  }
 }
