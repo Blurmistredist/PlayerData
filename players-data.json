@@ -133,7 +133,8 @@
       "borderColor": "#3d6078",
       "bannerFocusX": 50,
       "bannerFocusY": 50,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "pose": "e-angry"
     },
     {
       "id": 90001,
@@ -911,7 +912,7 @@
       "bannerFocusX": 50,
       "bannerFocusY": 50,
       "bannerZoom": 1,
-      "pose": "t-pose"
+      "pose": "x-whirl"
     },
     {
       "id": 240001,
@@ -2483,7 +2484,8 @@
       "borderColor": "#3d6078",
       "bannerFocusX": 50,
       "bannerFocusY": 50,
-      "bannerZoom": 1
+      "bannerZoom": 1,
+      "pose": "x-skater"
     },
     {
       "id": 450009,
@@ -4805,5 +4807,671 @@
       "team": "manus-storage/Sound/Music/Endless Islands - Cheryltje (C418 Inspired End Music).mp3",
       "map": "manus-storage/Sound/Music/Wanderlust - Minecraft Dungeons OST [q0VUs-3RrHc].mp3"
     }
+  },
+  "multi": {
+    "seasons": [
+      {
+        "iter": "10482913",
+        "desc": "",
+        "pins": [
+          {
+            "t": "small",
+            "x": 1566,
+            "y": 439,
+            "name": "Witherfall",
+            "desc": "Pit bull event accident"
+          },
+          {
+            "t": "land",
+            "x": 1809,
+            "y": 490,
+            "name": "Content Town!",
+            "desc": "The town that likes and makes content!"
+          },
+          {
+            "t": "small",
+            "x": 2097,
+            "y": 502,
+            "name": "Blocks & Chills",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": 2009,
+            "y": 417,
+            "name": "The Tower",
+            "desc": "Jos lor strikes again"
+          },
+          {
+            "t": "small",
+            "x": 1830,
+            "y": 406,
+            "name": "Villager Content Trading hall",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": 1905,
+            "y": 549,
+            "name": "Formax & Mamin's Base",
+            "desc": "They be the only duo"
+          },
+          {
+            "t": "small",
+            "x": 1594,
+            "y": 591,
+            "name": "Lexa's Cherry House",
+            "desc": "Mmm it's smell nice here"
+          },
+          {
+            "t": "small",
+            "x": 1692,
+            "y": 640,
+            "name": "Alyona's Wrecked Base",
+            "desc": "There's a secret.. "
+          },
+          {
+            "t": "small",
+            "x": 1863,
+            "y": 667,
+            "name": "Starre's Aquarium",
+            "desc": "10/10 place indeed"
+          },
+          {
+            "t": "small",
+            "x": 2171,
+            "y": 548,
+            "name": "The Tato Hole",
+            "desc": "Potato's growing place"
+          },
+          {
+            "t": "small",
+            "x": 2188,
+            "y": 576,
+            "name": "PopularSolo's House",
+            "desc": "Since episode 1 he hasn't return.. "
+          },
+          {
+            "t": "small",
+            "x": 2017,
+            "y": 697,
+            "name": "Brez's Mansion",
+            "desc": "Luigi scary empty mansion"
+          },
+          {
+            "t": "small",
+            "x": 2106,
+            "y": 635,
+            "name": "#1 Fishing Spot in the smp",
+            "desc": "Anxiety made history"
+          },
+          {
+            "t": "small",
+            "x": 2282,
+            "y": 697,
+            "name": "Anxiety's Mansion",
+            "desc": "Rich man"
+          },
+          {
+            "t": "small",
+            "x": 2203,
+            "y": 809,
+            "name": "Jostin's Farm",
+            "desc": "He is thanos"
+          },
+          {
+            "t": "small",
+            "x": 2009,
+            "y": 866,
+            "name": "The Lore Library",
+            "desc": "There's some knowledge in there.. "
+          },
+          {
+            "t": "small",
+            "x": 1550,
+            "y": 846,
+            "name": "Cherry Cabana",
+            "desc": "Starre's Trade Shop"
+          },
+          {
+            "t": "small",
+            "x": 1228,
+            "y": 1148,
+            "name": "Comet's Prison",
+            "desc": "Bro got jailed"
+          },
+          {
+            "t": "land",
+            "x": 1249,
+            "y": 1064,
+            "name": "Cherry Village",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": 2530,
+            "y": 453,
+            "name": "The Mall",
+            "desc": "Blur made it.. 1 customer before the SMP ended lmao"
+          },
+          {
+            "t": "small",
+            "x": 2526,
+            "y": 130,
+            "name": "Dragon's Castle",
+            "desc": "THE RICHEST MAN ON THE SMP"
+          },
+          {
+            "t": "small",
+            "x": 2770,
+            "y": 394,
+            "name": "Level 0",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": 1746,
+            "y": 820,
+            "name": "The creak forest",
+            "desc": "Beware of the slenderman.. "
+          },
+          {
+            "t": "small",
+            "x": 2276,
+            "y": 1068,
+            "name": "Dragon's Tower",
+            "desc": "It's a tower"
+          },
+          {
+            "t": "small",
+            "x": 2140,
+            "y": 560,
+            "name": "$1m beach house",
+            "desc": "Jostin likes it too much"
+          },
+          {
+            "t": "small",
+            "x": -809,
+            "y": -1216,
+            "name": "Blur's Winter Cabin",
+            "desc": "Escaping from society for keeping everyone safe"
+          },
+          {
+            "t": "small",
+            "x": -780,
+            "y": -1117,
+            "name": "Fishing spot",
+            "desc": "Fish"
+          },
+          {
+            "t": "land",
+            "x": -826,
+            "y": -1389,
+            "name": "Snowla Village",
+            "desc": "The Village that blur maintains"
+          },
+          {
+            "t": "small",
+            "x": 51,
+            "y": -1484,
+            "name": "Apeilè's grave",
+            "desc": "I hope he's dead. "
+          },
+          {
+            "t": "land",
+            "x": -3853,
+            "y": -1835,
+            "name": "LexaLand",
+            "desc": "Lexa made a mini game area for us"
+          },
+          {
+            "t": "land",
+            "x": -885,
+            "y": 3924,
+            "name": "Comet's Lab",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -915,
+            "y": 3952,
+            "name": "Alyona's Infinite XP farm",
+            "desc": "Basically the title, it's quite laggy"
+          },
+          {
+            "t": "small",
+            "x": 1238,
+            "y": 71,
+            "name": "Mamin's Old Base",
+            "desc": "Mamin lives here, check the floor, there's a secret chest! "
+          },
+          {
+            "t": "land",
+            "x": 1116,
+            "y": 298,
+            "name": "SPAWN",
+            "desc": "Monumental place"
+          },
+          {
+            "t": "small",
+            "x": 954,
+            "y": -301,
+            "name": "Jos died here",
+            "desc": "I dunno, he died first here after blur gives him a ride"
+          },
+          {
+            "t": "land",
+            "x": 16,
+            "y": 558,
+            "name": "Coastal Village",
+            "desc": "Blur discover them and the trade was awesome"
+          },
+          {
+            "t": "small",
+            "x": -4103,
+            "y": -1773,
+            "name": "Lexa stuff",
+            "desc": "Idk man you tell me"
+          },
+          {
+            "t": "small",
+            "x": 2368,
+            "y": 691,
+            "name": "Lore Meteor",
+            "desc": "Inside the meteor was the most important thing in this SMP EVER"
+          },
+          {
+            "t": "small",
+            "x": 1481,
+            "y": 384,
+            "name": "potato was here",
+            "desc": "His old house was around here, but then he decided to live in a hole"
+          }
+        ]
+      },
+      {
+        "iter": "71926776",
+        "desc": "",
+        "pins": [
+          {
+            "t": "small",
+            "x": -1964,
+            "y": -836,
+            "name": "Anxiety's House",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -3039,
+            "y": -330,
+            "name": "Mansion",
+            "desc": "Property destroyed"
+          },
+          {
+            "t": "land",
+            "x": -3039,
+            "y": -903,
+            "name": "Blocks & Chills Island",
+            "desc": "This entire island is blocks & chills property"
+          },
+          {
+            "t": "small",
+            "x": -2175,
+            "y": -178,
+            "name": "Jostin's Floating Boat",
+            "desc": "Insert lore here"
+          },
+          {
+            "t": "small",
+            "x": -1645,
+            "y": -632,
+            "name": "Button",
+            "desc": "DO NOT PRESS THE BUTTON"
+          },
+          {
+            "t": "small",
+            "x": -1798,
+            "y": -651,
+            "name": "Ender Tree",
+            "desc": "Expensive looking tree.. "
+          },
+          {
+            "t": "small",
+            "x": -1366,
+            "y": -477,
+            "name": "Uh, something",
+            "desc": "Lore here, it's a afk trap for brez"
+          },
+          {
+            "t": "small",
+            "x": -1492,
+            "y": -377,
+            "name": "road pond",
+            "desc": "It's nice here"
+          },
+          {
+            "t": "small",
+            "x": -977,
+            "y": -194,
+            "name": "The Bribery",
+            "desc": "It's a library but with a lil of lore"
+          },
+          {
+            "t": "small",
+            "x": -796,
+            "y": -119,
+            "name": "The Quest Center",
+            "desc": "No one uses this, jostin made it"
+          },
+          {
+            "t": "land",
+            "x": -647,
+            "y": -104,
+            "name": "Anti Content Town",
+            "desc": "No content"
+          },
+          {
+            "t": "land",
+            "x": -4,
+            "y": -115,
+            "name": "SPAWN",
+            "desc": "Jostin are cooking to make spawn good"
+          },
+          {
+            "t": "small",
+            "x": 3,
+            "y": -72,
+            "name": "Nether highway",
+            "desc": "There's a highway in the nether"
+          },
+          {
+            "t": "small",
+            "x": -31,
+            "y": 10,
+            "name": "Jostin's Farm",
+            "desc": "He's thanos bro"
+          },
+          {
+            "t": "small",
+            "x": 567,
+            "y": -194,
+            "name": "Dragon's Factory",
+            "desc": "It's horrifying here. "
+          },
+          {
+            "t": "land",
+            "x": 59,
+            "y": -579,
+            "name": "2025 Christmas",
+            "desc": "Where we celebrated Christmas and SMP ended after that"
+          },
+          {
+            "t": "small",
+            "x": 125,
+            "y": -345,
+            "name": "Formax & Mamin's Bunker",
+            "desc": "They're perfect for each other! "
+          },
+          {
+            "t": "small",
+            "x": -627,
+            "y": -88,
+            "name": "Formax's Alpha Base",
+            "desc": "Alpha edition"
+          },
+          {
+            "t": "small",
+            "x": -606,
+            "y": -99,
+            "name": "Mamin's Alpha Base",
+            "desc": "Alpha edition"
+          },
+          {
+            "t": "small",
+            "x": -786,
+            "y": 213,
+            "name": "Comet's base",
+            "desc": "It's a little hidey hole from his scary enemy starre"
+          },
+          {
+            "t": "land",
+            "x": -1344,
+            "y": 824,
+            "name": "Lexa's Kingdom",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -1492,
+            "y": 760,
+            "name": "Main base",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -1278,
+            "y": 853,
+            "name": "Fountain",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -1254,
+            "y": 807,
+            "name": "Farm",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -1146,
+            "y": 839,
+            "name": "At the crossroads",
+            "desc": "Don't turn left. "
+          },
+          {
+            "t": "small",
+            "x": -1228,
+            "y": 831,
+            "name": "Random house",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -1393,
+            "y": 859,
+            "name": "Maps & Item Showcase",
+            "desc": "It's behind this terrain"
+          },
+          {
+            "t": "small",
+            "x": -1331,
+            "y": 823,
+            "name": "Farm",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -1267,
+            "y": 1061,
+            "name": "Travis's Mob Farm",
+            "desc": "He's farming"
+          },
+          {
+            "t": "small",
+            "x": -957,
+            "y": 1105,
+            "name": "Travis's Creeper Farm",
+            "desc": "He's farming"
+          },
+          {
+            "t": "land",
+            "x": -1573,
+            "y": 1313,
+            "name": "Travis's Kingdom",
+            "desc": "Do not build here, this is my kingdom! "
+          },
+          {
+            "t": "land",
+            "x": -3598,
+            "y": 1989,
+            "name": "Neo's Open Resource",
+            "desc": "The RICHEST man in this season"
+          },
+          {
+            "t": "small",
+            "x": -3570,
+            "y": 2040,
+            "name": "dirt house",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -3694,
+            "y": 2019,
+            "name": "TNT maniac",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -3583,
+            "y": 1970,
+            "name": "Resources",
+            "desc": "Free stuff"
+          },
+          {
+            "t": "small",
+            "x": -372,
+            "y": -675,
+            "name": "Brez's lil base",
+            "desc": ""
+          },
+          {
+            "t": "land",
+            "x": -560,
+            "y": -988,
+            "name": "Brez's Floating Mansion",
+            "desc": "THE EMPTIES MANSION THAT EVER EXIST"
+          },
+          {
+            "t": "small",
+            "x": -331,
+            "y": -971,
+            "name": "Beez farm",
+            "desc": "Honey farm"
+          },
+          {
+            "t": "small",
+            "x": -597,
+            "y": -935,
+            "name": "Maze",
+            "desc": "Cuz maze"
+          },
+          {
+            "t": "small",
+            "x": -531,
+            "y": -948,
+            "name": "The pool",
+            "desc": "It's a pool man what do you think? "
+          },
+          {
+            "t": "small",
+            "x": -2512,
+            "y": -701,
+            "name": "The dock",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -2801,
+            "y": -716,
+            "name": "Plutonium Ballroom",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -2912,
+            "y": -809,
+            "name": "BnC ATM & Nether Highway",
+            "desc": "Basically that"
+          },
+          {
+            "t": "small",
+            "x": -2986,
+            "y": -928,
+            "name": "Unfinished Ice Boat Race",
+            "desc": "Unfinished, mansion destroyed"
+          },
+          {
+            "t": "small",
+            "x": -2788,
+            "y": -944,
+            "name": "Blur & Alyona's Cabin",
+            "desc": "They both lives here"
+          },
+          {
+            "t": "small",
+            "x": -2952,
+            "y": -992,
+            "name": "The PEAK",
+            "desc": "It's the highest point"
+          },
+          {
+            "t": "small",
+            "x": -2635,
+            "y": -860,
+            "name": "Bar's ocean deck",
+            "desc": ""
+          },
+          {
+            "t": "small",
+            "x": -2238,
+            "y": -543,
+            "name": "Alyona's camp",
+            "desc": "She has a camp before making a house"
+          },
+          {
+            "t": "land",
+            "x": -577,
+            "y": -397,
+            "name": "THE PVP ARENA",
+            "desc": "Jostin's creation"
+          },
+          {
+            "t": "small",
+            "x": -261,
+            "y": -246,
+            "name": "Jostin's unfinished house",
+            "desc": "He's homeless"
+          },
+          {
+            "t": "small",
+            "x": -91,
+            "y": 196,
+            "name": "Neo's Base",
+            "desc": "It's a grave bruh"
+          },
+          {
+            "t": "small",
+            "x": 162,
+            "y": 237,
+            "name": "Witherfall.. ",
+            "desc": "Witherfall incident reference! "
+          }
+        ]
+      },
+      {
+        "iter": "38850214",
+        "desc": ""
+      }
+    ],
+    "fx": {
+      "cycle": true,
+      "clouds": true,
+      "nature": true,
+      "rays": true,
+      "bloom": true
+    },
+    "incursionMusic": "manus-storage/Sound/Music/The End - Fan Made Minecraft Music Disc [_iTmK0YFy3U].mp3",
+    "earth": "cube"
   }
 }
