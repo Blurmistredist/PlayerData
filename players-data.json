@@ -4833,7 +4833,7 @@
             "x": 2097,
             "y": 502,
             "name": "Blocks & Chills",
-            "desc": ""
+            "desc": "THE place to be in the SMP"
           },
           {
             "t": "small",
@@ -4847,7 +4847,7 @@
             "x": 1830,
             "y": 406,
             "name": "Villager Content Trading hall",
-            "desc": ""
+            "desc": "A revolution was started here"
           },
           {
             "t": "small",
@@ -4980,7 +4980,7 @@
             "x": 2276,
             "y": 1068,
             "name": "Dragon's Tower",
-            "desc": "It's a tower"
+            "desc": "A recreation of an old build of Brez's, \"Cobblestone Tower\""
           },
           {
             "t": "small",
@@ -5016,13 +5016,6 @@
             "y": -1484,
             "name": "Apeilè's grave",
             "desc": "I hope he's dead. "
-          },
-          {
-            "t": "land",
-            "x": -3853,
-            "y": -1835,
-            "name": "LexaLand",
-            "desc": "Lexa made a mini game area for us"
           },
           {
             "t": "land",
@@ -5070,14 +5063,14 @@
             "t": "small",
             "x": -4103,
             "y": -1773,
-            "name": "Lexa stuff",
-            "desc": "Idk man you tell me"
+            "name": "Ice Farm",
+            "desc": "Made for the insane amount the creeper farm needed"
           },
           {
             "t": "small",
             "x": 2368,
             "y": 691,
-            "name": "Lore Meteor",
+            "name": "The Egg Hole",
             "desc": "Inside the meteor was the most important thing in this SMP EVER"
           },
           {
@@ -5086,6 +5079,230 @@
             "y": 384,
             "name": "potato was here",
             "desc": "His old house was around here, but then he decided to live in a hole"
+          },
+          {
+            "t": "small",
+            "x": 2629,
+            "y": 444,
+            "name": "Mini Golf Course",
+            "desc": "Putt-Putt!"
+          },
+          {
+            "t": "small",
+            "x": 2608,
+            "y": 472,
+            "name": "Giant Minecraft Sign",
+            "desc": "There was supposed to be an event here..."
+          },
+          {
+            "t": "small",
+            "x": 2762,
+            "y": 294,
+            "name": "The Ice Boat Track",
+            "desc": "Was very fun, not gonna lie"
+          },
+          {
+            "t": "small",
+            "x": -821,
+            "y": -1381,
+            "name": "Windmill",
+            "desc": "Around the world, around the Woooorld"
+          },
+          {
+            "t": "small",
+            "x": -3904,
+            "y": -1801,
+            "name": "Player platform",
+            "desc": "Stand here to spawn creepers"
+          },
+          {
+            "t": "land",
+            "x": -3859,
+            "y": -1833,
+            "name": "The Creeper Farm",
+            "desc": "Made by Brez, explodes if you get too close."
+          },
+          {
+            "t": "land",
+            "x": 1809,
+            "y": -1239,
+            "name": "KnockBack!",
+            "desc": "A minigame made by Brez"
+          },
+          {
+            "t": "land",
+            "x": 3550,
+            "y": -872,
+            "name": "Lexa Land",
+            "desc": "Used only by Blur"
+          },
+          {
+            "t": "small",
+            "x": 3530,
+            "y": -963,
+            "name": "Minigame building",
+            "desc": "Made by lexa"
+          },
+          {
+            "t": "small",
+            "x": 3570,
+            "y": -835,
+            "name": "The Ice Boat Track",
+            "desc": "Completely refurbished by Brez after a creeper attack"
+          },
+          {
+            "t": "small",
+            "x": 2120,
+            "y": 537,
+            "name": "The Social Game",
+            "desc": "A game where people would give other people secret challenges to slip into social situations"
+          },
+          {
+            "t": "small",
+            "x": 1955,
+            "y": 573,
+            "name": "The Bamboo farm",
+            "desc": "Also had Sugarcane"
+          },
+          {
+            "t": "small",
+            "x": 2114,
+            "y": 571,
+            "name": "The Market stall",
+            "desc": "Highly visited, but mainly for the frying pan"
+          },
+          {
+            "t": "small",
+            "x": 2058,
+            "y": 491,
+            "name": "Blocks and Stuff",
+            "desc": "A building dedicated to sharing resources"
+          },
+          {
+            "t": "small",
+            "x": 1349,
+            "y": 647,
+            "name": "The Unfinished Museum",
+            "desc": "Was going to contain the armor pieces and information of many people in the SMP"
+          },
+          {
+            "t": "small",
+            "x": 1288,
+            "y": 740,
+            "name": "The Content Ravine",
+            "desc": "The place where the original colonists mined"
+          },
+          {
+            "t": "small",
+            "x": 2314,
+            "y": 504,
+            "name": "The Nether Portal",
+            "desc": "A portal to the Nether"
+          },
+          {
+            "t": "small",
+            "x": 1773,
+            "y": 844,
+            "name": "The Infinite Hole",
+            "desc": "\"It's the Bottomless pit, which as you can see is bottomless!\""
+          },
+          {
+            "t": "small",
+            "x": 1909,
+            "y": 790,
+            "name": "Brez's Cactus Farm",
+            "desc": "It's in that random platform past Brez's Garden"
+          },
+          {
+            "t": "small",
+            "x": 2228,
+            "y": 480,
+            "name": "The Farms",
+            "desc": "Owned by Blocks & Chills"
+          },
+          {
+            "t": "small",
+            "x": 1934,
+            "y": 834,
+            "name": "J0s's House",
+            "desc": "Well I mean, it's technically not a house, but it is where he lived"
+          },
+          {
+            "t": "small",
+            "x": 2506,
+            "y": 214,
+            "name": "The Brez SMTree",
+            "desc": "Created by Dragon as a testiment to the... uh... something...."
+          },
+          {
+            "t": "small",
+            "x": 2579,
+            "y": 142,
+            "name": "The Dirt Village",
+            "desc": "Dragon's Peons live here"
+          },
+          {
+            "t": "small",
+            "x": 1311,
+            "y": 835,
+            "name": "The XP Farm",
+            "desc": "It was essentially built for decoration..."
+          },
+          {
+            "t": "small",
+            "x": 2083,
+            "y": 693,
+            "name": "Beez's Bee Farm",
+            "desc": "Why does he build one every season"
+          },
+          {
+            "t": "small",
+            "x": 2012,
+            "y": 670,
+            "name": "Brez's Dock",
+            "desc": "Brez Fished here when he was tired of the other dock"
+          },
+          {
+            "t": "small",
+            "x": 2014,
+            "y": 618,
+            "name": "The Beacon",
+            "desc": "A Beacon that doesn't exist thanks to J0s"
+          },
+          {
+            "t": "small",
+            "x": 1953,
+            "y": 496,
+            "name": "Formax and Mamin's Sugarcane Stall",
+            "desc": "Be honest. Did anybody use their farm instead?"
+          },
+          {
+            "t": "small",
+            "x": 2160,
+            "y": 816,
+            "name": "The Lamppost",
+            "desc": "Content"
+          },
+          {
+            "t": "small",
+            "x": 1887,
+            "y": 428,
+            "name": "A totally normal house",
+            "desc": "or is it? (There's a secret room in it shhhhh)"
+          },
+          {
+            "t": "small",
+            "x": 1550,
+            "y": 448,
+            "name": "The Beach House",
+            "desc": "It's behind the Witherfall"
+          },
+          {
+            "t": "small",
+            "x": 2060,
+            "y": 730,
+            "name": "Brez's Pool",
+            "desc": "Wahooo!"
           }
         ]
       },
@@ -5189,7 +5406,7 @@
             "x": -31,
             "y": 10,
             "name": "Jostin's Farm",
-            "desc": "He's thanos bro"
+            "desc": "After 9 years in development, we hope it will have been worth the wait. He's actually Thanos bro."
           },
           {
             "t": "small",
@@ -5286,8 +5503,8 @@
             "t": "small",
             "x": -1331,
             "y": 823,
-            "name": "Farm",
-            "desc": ""
+            "name": "Undertale",
+            "desc": "Lexa was gonna literally recreate Undertale here"
           },
           {
             "t": "small",
@@ -5322,7 +5539,7 @@
             "x": -3570,
             "y": 2040,
             "name": "dirt house",
-            "desc": ""
+            "desc": "This wasn't even made by Neo, but by Brez"
           },
           {
             "t": "small",
@@ -5447,8 +5664,8 @@
             "t": "small",
             "x": -91,
             "y": 196,
-            "name": "Neo's Base",
-            "desc": "It's a grave bruh"
+            "name": "Dragon's Old Base",
+            "desc": "BLUE SHEEP NOOOOOOOO"
           },
           {
             "t": "small",
@@ -5456,6 +5673,111 @@
             "y": 237,
             "name": "Witherfall.. ",
             "desc": "Witherfall incident reference! "
+          },
+          {
+            "t": "small",
+            "x": 41,
+            "y": -598,
+            "name": "The Christmas Tree",
+            "desc": "Its Chrismaaa!"
+          },
+          {
+            "t": "small",
+            "x": 112,
+            "y": -554,
+            "name": "The Jukebox",
+            "desc": "Jingle Bells, Jingle Bells"
+          },
+          {
+            "t": "small",
+            "x": 1372,
+            "y": -1199,
+            "name": "Brez's Sand/Gravel Island",
+            "desc": "Hours were spent stealing from nature here"
+          },
+          {
+            "t": "small",
+            "x": 719,
+            "y": -1308,
+            "name": "Brez's Dirt Farm",
+            "desc": "There is now an indentation from where Brez took the dirt from"
+          },
+          {
+            "t": "small",
+            "x": -332,
+            "y": -641,
+            "name": "Brez's Portal",
+            "desc": "One of the first portals made"
+          },
+          {
+            "t": "small",
+            "x": -502,
+            "y": -403,
+            "name": "The entrance to The Pit",
+            "desc": "Also the exact location where J0s realized we didn't need a PVP area"
+          },
+          {
+            "t": "small",
+            "x": -1586,
+            "y": 1223,
+            "name": "Travis's House",
+            "desc": "It's somewhere behind this floating island, please you gotta believe me"
+          },
+          {
+            "t": "small",
+            "x": -43,
+            "y": -74,
+            "name": "Hidden Entrance",
+            "desc": "Shhhh..."
+          },
+          {
+            "t": "small",
+            "x": -575,
+            "y": -415,
+            "name": "The Pit",
+            "desc": "Brez lost every single time"
+          },
+          {
+            "t": "small",
+            "x": -273,
+            "y": -703,
+            "name": "Smol Town",
+            "desc": "Brez kept part of his sugarcane farm here"
+          },
+          {
+            "t": "small",
+            "x": -209,
+            "y": -254,
+            "name": "The remains of Brez's old farm",
+            "desc": "The last remaining evidence of Brez's old house"
+          },
+          {
+            "t": "land",
+            "x": -77,
+            "y": -398,
+            "name": "\"Pluh\"mice Rock",
+            "desc": "A testiment to the olden days of walking, remains of the war"
+          },
+          {
+            "t": "small",
+            "x": -107,
+            "y": -377,
+            "name": "The \"Pluh\"mice rock shop",
+            "desc": "Come and get scammed!"
+          },
+          {
+            "t": "small",
+            "x": -25,
+            "y": -380,
+            "name": "\"Pluh\"mice Dock",
+            "desc": "Feel free to visit by boat!"
+          },
+          {
+            "t": "small",
+            "x": -81,
+            "y": -400,
+            "name": "THE \"Pluh\"mice Rock",
+            "desc": "Oooohh, Historyyy...."
           }
         ]
       },
